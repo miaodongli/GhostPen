@@ -1,0 +1,44 @@
+{
+  "name": "ghostpen",
+  "version": "0.5.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "tauri": "tauri",
+    "build:plugin": "node --import tsx sps-plugin/build.mjs",
+    "build:cli": "cargo build --release --locked --no-default-features --manifest-path src-tauri/Cargo.toml",
+    "test:plugin": "node --import tsx sps-plugin/tests/archive.mjs",
+    "test:browser": "node sps-plugin/tests/browser.mjs",
+    "test:chemistry": "node --import tsx scripts/chemistry-parity.mjs",
+    "test:desk": "node sps-plugin/tests/desk.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "indigo-ketcher": "^1.46.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.180.0",
+    "@xmldom/xmldom": "0.9.12",
+    "binaryen": "134.0.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.1",
+    "tar": "8.2.3",
+    "tsx": "^4.23.15",
+    "typescript": "^6",
+    "vite": "^8",
+    "wawoff2": "2.0.1"
+  }
+}

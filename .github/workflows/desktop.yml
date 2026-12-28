@@ -1,0 +1,73 @@
+name: Build GhostPen desktop, standalone CLI and offline plugin
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            format: deb
+            suffix: ''
+          - runner: macos-15
+            format: dmg
+            suffix: ''
+          - runner: windows-2025
+            format: nsis
+            suffix: '.exe'
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set up Rust
+        run: rustup update stable
+      - name: Install Ubuntu prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:plugin
+      - run: npm run test:plugin
+      - run: npm run build:cli
+      - name: Keep the standalone CLI before Tauri builds the desktop binary
+        run: node -e "const fs=require('node:fs'); const file='ghostpen${{ matrix.suffix }}'; fs.mkdirSync('portable',{recursive:true}); fs.copyFileSync('src-tauri/target/release/'+file,'portable/'+file)"
+      - run: node scripts/portable-smoke.mjs portable/ghostpen${{ matrix.suffix }}
+      - run: npm run test:chemistry -- portable/ghostpen${{ matrix.suffix }}
+      - name: Exercise the offline editor and the sandboxed plugin in Chrome
+        if: runner.os == 'Windows'
+        run: npm run test:browser
+        env:
+          GHOSTPEN_EXE: ${{ github.workspace }}/portable/ghostpen.exe
+      - run: cargo test --release --locked --manifest-path src-tauri/Cargo.toml
+      - run: npm run tauri build -- --bundles ${{ matrix.format }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghostpen-portable-${{ matrix.runner }}
+          path: |
+            portable/ghostpen*
+            sps-plugin/dist/GhostPen.html
+            sps-plugin/dist/catalog.json
+            sps-plugin/dist/ghostpen-*.tar.gz
+            sps-plugin/dist/licenses/
+            LICENSE
+            NOTICE
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghostpen-${{ matrix.runner }}
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/dmg/*.dmg
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error

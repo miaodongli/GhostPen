@@ -1,0 +1,134 @@
+:root {
+  font-size: var(--sps-font-size, 15px);
+  --ui: var(--sps-ui-size, 14px);
+  --sub: var(--sps-sub-size, 13px);
+  --meta: var(--sps-meta-size, 12px);
+  --surface: var(--sps-color-surface, #fff);
+  --wash: var(--sps-color-wash, #f3f7f5);
+  --text: var(--sps-color-text, #233431);
+  --muted: var(--sps-color-muted, #536962);
+  --line: var(--sps-color-border, #dce3d9);
+  --control: var(--sps-color-accent, #246b55);
+  --on-control: var(--sps-color-on-accent, #fff);
+  --hover: color-mix(in srgb, var(--control) 7%, var(--surface));
+  color: var(--text);
+  background: var(--surface);
+}
+:root[data-sps-theme=dark] { color-scheme: dark; --accent: #26755f; }
+.workbench {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: var(--ui);
+}
+.studio { min-width: 0; }
+.masthead { padding: 8px 14px; gap: clamp(6px, 1.7vw, 20px); }
+[data-sps-theme] .masthead {
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+[data-sps-theme] .document-name { color: var(--muted); }
+[data-sps-theme] .document-name .dirty { background: #359f78; border-color: #359f78; }
+[data-sps-theme] .masthead button:hover, [data-sps-theme] .export-menu summary:hover { background: var(--hover); }
+[data-sps-theme] .export-menu summary { border-color: var(--line); }
+.brand { font-size: max(16px, var(--sps-font-size, 16px)); }
+.logomark { width: 32px; height: 32px; }
+.file-actions, .brand, .export-menu { flex-shrink: 0; }
+.document-name { font-size: var(--sub); text-overflow: ellipsis; }
+.document-name span { flex-shrink: 0; }
+.quickbar { background: var(--surface); padding: 5px 10px; flex-wrap: wrap; gap: 3px; }
+.quickbar button { height: auto; min-height: max(30px, 1.95em); padding-inline: 7px; }
+.quickbar svg { width: 1.18em; height: 1.18em; }
+.quickbar button, .statusbar button { color: var(--text); }
+.quickbar button:hover:not(:disabled), .inspector-title button:hover, .statusbar button:hover,
+.options summary:hover, .options[open] summary { background: var(--hover); }
+.quickbar button[aria-pressed=true], .mechanism-results button[aria-pressed=true],
+.tool-button[aria-pressed=true], .mechanism-panel button.primary, dialog button.primary {
+  color: var(--on-control);
+  background: var(--control);
+  border-color: var(--control);
+}
+.palette, .inspector, .mechanism-panel, .statusbar { background: var(--wash); }
+.palette { width: clamp(166px, 12em, 204px); padding: 10px; }
+.palette select, .inspector select, .inspector > button, .condition-buttons button,
+.options div, .export-menu > div, .mechanism-panel button, .mechanism-panel input,
+dialog, dialog textarea, dialog button {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.export-menu > div { width: max(168px, 12em); }
+.export-menu button { white-space: normal; }
+.export-menu button:hover:not(:disabled), .mechanism-panel button:not(.primary):hover { background: var(--hover); }
+.tool-grid { gap: 4px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.tool-button {
+  min-width: 0;
+  padding: 0;
+  height: max(32px, 1.95em);
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+  font-size: var(--ui);
+}
+.tool-button svg { width: 1.2em; height: 1.2em; }
+.tool-button:hover { border-color: var(--control); }
+.tool-section h2, .inspector-title h2 { font-size: var(--sub); }
+.tool-section h2, .inspector label, .muted, .statusbar, .text-kind { color: var(--muted); }
+.active-tool { color: var(--text); }
+.statusbar { min-height: 32px; font-size: var(--meta); }
+.status-message { min-width: 0; }
+.inspector { width: clamp(184px, 14.5em, 260px); }
+.inspector select { min-width: 0; }
+.mechanism-panel { flex-basis: clamp(240px, 31vw, 380px); }
+.mechanism-panel h2, dialog h2 { font-size: var(--sps-font-size, 16px); }
+dialog { max-height: 90dvh; overflow: auto; overflow-wrap: anywhere; }
+dialog textarea, dialog input { color: var(--text); }
+dialog button { width: auto; }
+.input-panel textarea { font: var(--sps-code-size, 14px)/1.4 ui-monospace, monospace; }
+.input-panel select { color: var(--text); background: var(--surface); margin-bottom: 10px; }
+.drawing-proof { position: fixed; inset: 0; margin: auto; width: fit-content; max-width: 90vw; z-index: 10; }
+.drawing-proof img { display: block; max-width: 80vw; max-height: 72vh; margin-top: 10px; }
+.options div { max-width: 88vw; }
+.tool-section + .tool-section { margin-top: 9px; }
+@media (max-width: 920px) {
+  .masthead { padding: 6px 9px; gap: 9px; }
+  .quickbar { padding: 4px 7px; }
+  .quickbar button { padding-inline: 5px; }
+  .quick-divider { margin: 0 2px; }
+  .quick-spacer { min-width: 0; }
+  .palette { padding: 8px; width: 150px; }
+  .quickbar .options div { right: auto; left: 0; }
+  .quickbar .options:last-of-type div { left: auto; right: 0; }
+}
+@media (max-width: 760px) {
+  .brand { font-size: 0; gap: 0; }
+  .logomark { width: 29px; height: 29px; }
+  .masthead button, .export-menu summary { padding: 6px; gap: 4px; }
+  .masthead .file-actions svg, .export-menu summary svg { display: none; }
+  .quickbar { font-size: var(--sub); }
+  .palette { width: 125px; padding: 7px; }
+  .tool-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .palette select { padding: 5px 0; font-size: var(--sub); }
+  .inspector, .mechanism-panel {
+    position: absolute; right: 0; inset-block: 0; z-index: 2;
+    width: min(248px, 62vw); box-shadow: -4px 0 10px #0001;
+  }
+  .statusbar { padding-inline: 8px; gap: 7px; }
+  .counts { display: none; }
+}
+@media (max-width: 560px) {
+  .logomark { display: none; }
+  .masthead { padding-inline: 5px; gap: 4px; }
+  .file-actions { gap: 0; }
+  .masthead .file-actions button, .export-menu summary { font-size: var(--sub); }
+  .quick-divider, .quick-spacer { display: none; }
+  .quickbar { column-gap: 2px; padding: 4px; }
+  .tool-section h2 { overflow-wrap: anywhere; }
+  .statusbar { font-size: var(--meta); }
+}
+@media (max-width: 400px) {
+  .masthead .document-name { display: none; }
+  .masthead .export-menu { margin-left: auto; }
+  .palette { width: 94px; }
+  .tool-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

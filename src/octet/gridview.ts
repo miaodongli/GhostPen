@@ -1,0 +1,558 @@
+// Stoichiometry grids as Octet lays them out (Structure > Analyse Stoichiometry, and every reaction on an experiment
+// page): a column under each reactant, each reagent drawn or written above or below an arrow (as ChemDraw's grid takes
+// them, as reactants), and each product; text reagents such as H2O or MeOH too, each item of a list such as
+// "NaBH4, MeOH" on its own, their molar mass from the formula or the name. The row names on the left, the amounts
+// worked out from what was typed (stoich.ts). Hidden rows and columns are left out. One module for the editor and for
+// a host with no window (decision 0021, scripts/headless), so the two lay grids out the same.
+import { isNumber, scaleOf, type Arrow, type Box, type Caption, type Grid, type GridOwnRow, type GridRole, type Mol, type Shape } from "./render.ts";
+import { formulaRuns, sheetSafe } from "./experiment.ts";
+import { formulaOver } from "./labels.ts";
+import { breakText, edited, runsFor, runsOf, type TextRun } from "./richtext.ts";
+import { addCaption, deleteGraphics, updateCaption } from "./edit.ts";
+import { amountOf, CATALYST, coefficient, conditionItems, conditionKind, CONDITIONS, formatAmount, formulaWeight, inert, keyColumns, limitingOf, liquidNamed, liquidOf, reagentEquiv, reagentName, solve, type Field, type Solved } from "./stoich.ts";
+import type { Reaction, Step } from "./reaction.ts";
+import type { Part, RoleStep } from "./interpret.ts";
+import type { Liquid } from "./liquids.ts";
+
+// The grid's rows, as ChemDraw's: what each component is, then amounts. shown: rows that appear only once one of these
+// was typed somewhere; product: rows for products (true) or reactants (false) only. Equivalents are a product's
+// coefficient too, as ChemDraw's product column has them. Volume and Density always show for reactants, so a density
+// typed gives the volume to measure out (issue 135). A product's Expected mass can be typed, as the mass wanted, kept
+// as its mass (issue 136). Role shows once a column is not a reactant, and Concentration once one is a solvent.
+// own: a row of the user's own (Grid.own). The Compound row (NUMBER_ROW) shows each compound's number, over its formula,
+// once a compound in the table has one.
+export type GridRow = { id: string; name: string; field?: Field; product?: boolean; shown?: Field[]; own?: true };
+export const NUMBER_ROW: GridRow = { id: "number", name: "Compound" };
+export const GRID_ROWS: GridRow[] = [
+  { id: "name", name: "Name" }, { id: "cas", name: "CAS number" }, { id: "formula", name: "Formula" }, { id: "mw", name: "MW" }, { id: "role", name: "Role", product: false }, { id: "limiting", name: "Limiting?", product: false },
+  { id: "equiv", name: "Equivalents", field: "equiv" }, { id: "mass", name: "Mass", field: "mass", product: false }, { id: "moles", name: "Moles", field: "moles", product: false },
+  { id: "volume", name: "Volume", field: "volume", product: false }, { id: "density", name: "Density", field: "density", product: false },
+  { id: "molarity", name: "Molarity", field: "molarity", product: false, shown: ["molarity"] }, { id: "conc", name: "Concentration", product: false },
+  { id: "purity", name: "Purity", field: "purity", shown: ["purity"] },
+  { id: "expected", name: "Expected mass", field: "mass", product: true }, { id: "expectedMoles", name: "Expected moles", product: true },
+  { id: "measured", name: "Measured mass", field: "measured", product: true }, { id: "yield", name: "Yield", product: true },
+];
+
+// The rows a table always shows (Concentration once a column is a solvent, as it sets the solvent's volume). Another
+// row shows when a cell in it has a value, or when the user added it (Grid.shown).
+const ESSENTIAL = new Set(["name", "formula", "mw", "equiv", "mass", "moles", "conc", "expected", "measured", "yield"]);
+// The cell next to a cell, as a spreadsheet's arrow keys and Tab move (y is up). Found by where the cells are drawn, so
+// it is the same as rows or as columns and with rows hidden: left and right along the cell's line, up and down to the
+// nearest cell in the next line. Tab goes on to the next line's first cell, Shift+Tab back. At the edge it stays.
+type At = { key: string; row: string; x: number; y: number };
+export function gridStep<C extends At>(cells: C[], from: { key: string; row: string }, dir: "left" | "right" | "up" | "down" | "next" | "back"): C | undefined {
+  const c = cells.find((x) => x.key === from.key && x.row === from.row);
+  if (!c) return undefined;
+  const line = (a: At, b: At) => Math.abs(a.y - b.y) < 1e-6;
+  if (dir === "next" || dir === "back") {
+    const order = [...cells].sort((a, b) => (line(a, b) ? a.x - b.x : b.y - a.y)), k = order.indexOf(c) + (dir === "next" ? 1 : -1);
+    return order[k] ?? c;
+  }
+  const ahead = cells.filter((x) => (dir === "left" ? line(x, c) && x.x < c.x : dir === "right" ? line(x, c) && x.x > c.x : dir === "up" ? x.y > c.y + 1e-6 : x.y < c.y - 1e-6));
+  // Nearest line first, then nearest along it.
+  const cost = (x: At) => (dir === "up" || dir === "down" ? Math.abs(x.y - c.y) * 1e6 + Math.abs(x.x - c.x) : Math.abs(x.x - c.x));
+  return ahead.sort((a, b) => cost(a) - cost(b))[0] ?? c;
+}
+
+// What laying a grid out needs from the drawing as drawn. reaction: an arrow's reaction; steps: its parts by role
+// (interpret.ts); structure: a structure's formula and molar mass; reagent: a reagent's (stoich.ts reagentFormula);
+// captionBox: a caption's box (drawing units, y up); nameWidth: a text's width at a size in pt (drawing units);
+// perPt: drawing units in a point; experiment: the drawing is an experiment page; inchi: a structure's standard InChI,
+// asked for only when its formula is a listed liquid's (stoich.ts liquidOf). fit and fitLeft: on an experiment page, the
+// right and left edges a table in the Reaction scheme box keeps inside (the box's, a bond length in).
+export type GridDeps = {
+  reaction: (arrow: number) => Reaction | undefined;
+  steps: (r: Reaction) => RoleStep[];
+  structure: (atoms: number[]) => { formula: string; weight: number } | undefined;
+  reagent: (text: string) => { formula: string; weight: number } | undefined;
+  captionBox: (caption: number) => Box | undefined;
+  nameWidth: (text: string, sizePt: number, bold?: boolean) => number;
+  captionSize: number; perPt: number; experiment: boolean; inchi?: (atoms: number[]) => string | undefined; fit?: number; fitLeft?: number;
+  // name: a structure's name; cas: a structure's (atoms) or a reagent's (text) CAS number. Each from a cache, so the
+  // table never waits.
+  name?: (atoms: number[]) => string | undefined; cas?: (atoms?: number[], text?: string) => string | undefined;
+  // named: a reagent written as a formula (Br2), its compound's name; undefined for any other text, which is its own name.
+  named?: (text: string) => string | undefined;
+  // details: an experiment page's Temperature and Time, which its first table shows there and not again.
+  details?: { temperature?: string; time?: string };
+};
+
+// What a reagent's text says of itself: its coefficient ("2 HCl"), its text without it, the equivalents it gives, whether
+// it is the atmosphere's gas, and its listed liquid. Each text is read once (the table is laid out again on every change).
+const items = new Map<string, { n?: number; plain: string; equiv?: number; gas: boolean; liquid?: Liquid }>();
+function readItem(item: string) {
+  let r = items.get(item);
+  if (r) return r;
+  if (items.size >= 500) items.clear();
+  const n = coefficient(reagentName(item))[1];
+  r = { n, plain: n ? coefficient(item)[0] : item, equiv: reagentEquiv(item), gas: inert(item), liquid: liquidNamed(item) };
+  items.set(item, r);
+  return r;
+}
+
+// One grid for each reaction (an experiment page gives each new arrow one), laid out under it. When the reaction has
+// grids for its steps (Grid.step: Analyse stoichiometry on a scheme of several arrows, or One table for each step),
+// one table for each step instead, in the scheme's order, each under the one before; a grid of the whole reaction is
+// then not drawn, and an arrow added to the scheme since (an experiment page gives it a grid) is a step with its grid.
+// A table moved on its own (Grid.at) is laid out as before, then put with its corner that far from its arrow's tail.
+export function gridViews(m: Mol, d: GridDeps) {
+  const seen = new Set<number>(), out: GridView[] = [];
+  for (const g of m.grids ?? []) {
+    const r = d.reaction(g.arrow);
+    if (!r || seen.has(r.arrows[0])) continue;
+    seen.add(r.arrows[0]);
+    const steps = d.steps(r);
+    if (!steps.length) continue;
+    const own = (m.grids ?? []).filter((x) => r.arrows.includes(x.arrow));
+    if (!own.some((x) => x.step)) { const v = layGrid(m, d, g, r, steps, out.length === 0); if (v) out.push(fitted(placed(m, g, v), d.fit, !g.at, d.fitLeft)); continue; }
+    let before: GridView | undefined;
+    for (const st of steps) {
+      const sg = own.find((x) => x.arrow === st.arrow && x.step) ?? own.find((x) => x.arrow === st.arrow), v = sg && layGrid(m, d, sg, r, steps, out.length === 0, { own: st, before });
+      if (v) out.push(fitted(placed(m, sg, v), d.fit, !sg.at, d.fitLeft));
+      before = v;
+    }
+  }
+  return out;
+}
+// A grid laid out: its columns, sums and cells. step: a table for one step (own), under the step before's table
+// (before), whose product's Measured mass a reactant of this step takes as its amount when nothing typed sets it.
+function layGrid(m: Mol, d: GridDeps, g: Grid, r: Reaction, steps: RoleStep[], first: boolean, step?: { own: RoleStep; before?: { solved: Record<string, Solved>; bottom: number } }) {
+  // Coefficients (issue 133): a plain number just before a structure or text in the row (2 A + B → C), or one a
+  // structure carries just on its left, is that part's coefficient and has no column of its own. A compound number
+  // (bold) is not one.
+  const coefs = new Map<Step, number>(), counted = new Set<Step>();
+  const alone = (id: number) => { const c = m.captions?.find((x) => x.id === id); if (!c || isNumber(c)) return undefined; const [rest, v] = coefficient(c.text.trim()); return rest ? undefined : v; };
+  r.steps.forEach((s, k) => {
+    const next = r.steps[k + 1], v = s.kind === "text" ? alone(s.id) : undefined;
+    if (v && (next?.kind === "structure" || next?.kind === "text")) { coefs.set(next, v); counted.add(s); }
+    if (s.kind === "structure") for (const id of s.carry?.captions ?? []) {
+      const b = d.captionBox(id), mid = (s.box[1] + s.box[3]) / 2, w = alone(id);
+      if (w && b && (b[0] + b[2]) / 2 < s.box[0] && b[1] < mid && b[3] > mid) coefs.set(s, w);
+    }
+  });
+  // label: what names it in a table of rows, its compound number or the text it is written as. given: the
+  // equivalents its text gives ("K2CO3 (2 eq.)"), shown plain until a value is typed. coef: its coefficient, for
+  // a part of the equation; side: written over or under an arrow, where a number in front ("2 HCl") gives its
+  // equivalents. density: a reactant's listed density when it is a known liquid (liquids.ts); solvent: and a solvent
+  // written or drawn over or under the arrow (benzene or acetone drawn in the equation is what reacts).
+  // role: a reactant's, as the grid sets it; a column it does not list is a reactant, or in a table made with roles
+  // (every table Octet makes now) a solvent when it is a known one.
+  // carried: a step's reactant made by the step before, its moles from that step's Measured mass. atoms: a structure's,
+  // for its name, CAS number and hazards (riskassess.ts).
+  // name, cas: its name and CAS number. caption, item: a reagent's text and the item of it that it is. amount: the
+  // text next to a structure that gives its equivalents ("1.2 equiv"); catalyst: its text gives a loading ("5 mol%").
+  const parts: { product: boolean; what: string; formula: string; mw: number; x: number; low: number; label?: string; given?: number; coef?: number; side: boolean; density?: number; solvent?: boolean; role?: GridRole; carried?: number; atoms?: number[];
+    name?: string; cas?: string; caption?: number; item?: string; amount?: number; catalyst?: boolean; foot?: number }[] = [];
+  // conditions: only text with a molar mass makes a column ("0 °C", "2 h" and "reflux" do not). written: the conditions
+  // the arrow's text gives.
+  const written: Partial<Record<"temperature" | "time" | "atmosphere", string>> = {};
+  const add = (p: Part, product: boolean, conditions = false) => {
+    const x = (p.box[0] + p.box[2]) / 2, low = p.box[1];
+    if (p.kind === "structure") {
+      // A salt's counter-ions and a hydrate's water, drawn as structures of their own beside it (what it carries), are
+      // the one compound: one column, one formula and weight.
+      const atoms = p.carry?.atoms.length ? [...p.atoms, ...p.carry.atoms] : p.atoms;
+      const a = d.structure(atoms), n = m.captions?.find((c) => isNumber(c) && c.under?.some((i) => atoms.includes(i)))?.text, liquid = a && !product && d.inchi ? liquidOf(a.formula, () => d.inchi!(atoms)) : undefined;
+      // Text next to it that is only an amount gives its equivalents, or its loading (a catalyst).
+      const amount = p.carry?.captions.map((id) => m.captions?.find((c) => c.id === id)).find((c) => c && !isNumber(c) && amountOf(c.text) !== undefined);
+      const given = amount && amountOf(amount.text), foot = Math.min(p.box[1], ...(p.carry?.boxes ?? []).map((b) => b[1]));
+      parts.push({ product, what: a?.formula ?? "?", formula: a?.formula ?? "", mw: a?.weight ?? 0, x, low: foot, atoms, label: n, coef: coefs.get(p), side: conditions, density: liquid?.density, solvent: conditions && liquid?.solvent,
+        name: d.name?.(atoms), cas: d.cas?.(atoms), given: given?.[0], catalyst: given?.[1], amount: amount?.id, foot });
+      return;
+    }
+    if (counted.has(p)) return;
+    const text = m.captions?.find((c) => c.id === p.id)?.text ?? "", items = conditions ? conditionItems(text) : [text.trim()];
+    items.forEach((item, k) => {
+      const { n, plain, equiv, gas, liquid } = readItem(item), got = d.reagent(item);
+      // The atmosphere's gas (N2, Ar, air) is not a reagent: it has no column. It, a temperature and a time are the
+      // table's conditions, where none are typed.
+      if (conditions && (!got || gas)) { const kind = gas ? "atmosphere" : conditionKind(item); if ((kind === "temperature" || kind === "time" || kind === "atmosphere") && !written[kind]) written[kind] = item; return; }
+      parts.push({ product, what: `"${item}"`, formula: got?.formula ?? "", mw: got?.weight ?? 0, x: x + k * 0.01, low, label: plain, given: equiv ?? (conditions ? n : undefined), coef: conditions ? undefined : coefs.get(p) ?? n, side: conditions, density: product ? undefined : liquid?.density, solvent: conditions && liquid?.solvent,
+        caption: p.id, item, catalyst: !product && CATALYST.test(item), cas: d.cas?.(undefined, plain), name: d.named?.(plain) });
+    });
+  };
+  // A step's table: what stands before its arrow, its conditions and what stands after it.
+  (step ? step.own : steps[0]).reactants.forEach((p) => add(p, false));
+  const own = step ? [step.own] : steps;
+  for (const st of own) for (const p of [...st.above, ...st.below]) add(p, false, true);
+  (step ? step.own : steps[steps.length - 1]).products.forEach((p) => add(p, true));
+  if (!parts.length) return undefined;
+  // Once a coefficient is written, each part of the equation has one.
+  if (parts.some((p) => p.coef)) for (const p of parts) if (!p.side) p.coef ??= 1;
+  const keyed = keyColumns(parts, g.typed, g.limiting), all = keyed.cols, hidden = g.hidden ?? {};
+  // Roles and marks follow a compound redrawn, as its typed values do.
+  const rekey = <T>(x?: Record<string, T>) => (x && keyed.moved.size ? Object.fromEntries(Object.entries(x).map(([k, y]) => [keyed.moved.get(k) ?? k, y])) : x);
+  const roles = rekey(g.roles), taken = rekey(g.taken);
+  for (const c of all) if (!c.product) c.role = roles?.[c.key] ?? (c.catalyst ? "catalyst" : roles && c.solvent ? "solvent" : "reactant");
+  // A reactant the step before made, with a Measured mass there: its moles from that, shown as worked out; it is the
+  // limiting reactant unless another is set.
+  const made = step?.before;
+  if (made) for (const c of all) { const moles = c.product ? undefined : made.solved[`p${c.key.slice(1)}`]?.productMoles; if (moles !== undefined) c.carried = moles; }
+  // A formula typed over a column's is its formula, and gives its MW; a number typed over its MW is its MW (Grid.text).
+  for (const c of all) {
+    const f = g.text?.formula?.[c.key], w = f ? formulaWeight(f) : undefined, mw = Number(g.text?.mw?.[c.key]);
+    if (f && w) { c.formula = f; c.mw = w; }
+    if (mw > 0 && mw < 1e7) c.mw = mw;
+  }
+  const limiting = limitingOf(all, keyed.limiting ?? all.find((c) => c.carried !== undefined)?.key)?.key, solved = solve(all, limiting, g.conc);
+  // The grid takes its arrow's scale (decision 0007). Columns stand under what they are, a column's width apart. With
+  // names, a column is as wide as the longest piece of a name that has no place to break (to 7 bond lengths).
+  const f = scaleOf(m.arrows?.find((a) => a.id === g.arrow) ?? {}), size = d.captionSize * 0.9 * f;
+  const titled = g.layout === "rows" || hidden.rows?.includes("name") ? [] : all.map((c) => g.text?.name?.[c.key] ?? nameText(c, false)).filter(Boolean);
+  const font = titled.length ? `${size}|${d.nameWidth("M", size)}` : "", width = Math.min(7 * f, Math.max(3.4 * f, ...titled.map((t) => widest(t, font, (x) => d.nameWidth(x, size)) + 0.5 * f)));
+  const cols = all.filter((c) => !hidden.cols?.includes(c.key)).sort((p, q) => p.x - q.x).map((c) => ({ ...c }));
+  cols.forEach((c, k) => { if (k && c.x < cols[k - 1].x + width) c.x = cols[k - 1].x + width; });
+  if (!cols.length) return undefined;
+  const used = (fd: Field) => cols.some((c) => c.typed[fd] !== undefined), products = cols.some((c) => c.product);
+  // As rows, Molarity and Purity show only when used, on an experiment page too, so the table fits the page.
+  // A row shows when it is ESSENTIAL, the user added it (Grid.shown), or a cell in it has a value. Molarity and Purity
+  // have a value only when typed. The others wait as rows to add (more).
+  const roled = (r: GridRole) => cols.some((c) => !c.product && c.role === r), asked = new Set(g.shown);
+  const fits = (row: GridRow) => (row.id === "role" ? roled("catalyst") || roled("solvent") || asked.has("role") : row.id === "conc" ? roled("solvent") : row.product ? products : row.product === false ? cols.some((c) => !c.product) : true);
+  // (Read from the values worked out, not their text: the table is laid out again on every change.)
+  const valued = (row: GridRow) => {
+    if (row.shown) return row.shown.some(used);
+    if (row.id === "cas") return cols.some((c) => c.cas);
+    if (row.id === "limiting") return !!limiting;
+    if (row.id === "expectedMoles") return cols.some((c) => c.product && solved[c.key]?.expectedMoles !== undefined);
+    const fd = row.field as keyof Solved | undefined;
+    return row.id === "role" || (!!fd && cols.some((c) => c.product === !!row.product && solved[c.key]?.[fd] !== undefined)) || cols.some((c) => g.text?.[row.id]?.[c.key]);
+  };
+  const can = GRID_ROWS.filter((row) => !hidden.rows?.includes(row.id) && fits(row)), rows = can.filter((row) => ESSENTIAL.has(row.id) || asked.has(row.id) || valued(row));
+  const more = GRID_ROWS.filter((row) => fits(row) && !rows.includes(row));
+  // In columns, the Compound row after Name when a compound has a number (as rows, the first column is the compound's
+  // number or text, and the quantities are the columns). Rows of the user's own after the row each follows ("^" at the
+  // top; one whose row is not shown at the foot).
+  if (g.layout === "rows") rows.splice(0, rows.length, ...rows.filter((row) => row.id !== "name"));
+  else if (!hidden.rows?.includes("number") && cols.some((c) => c.atoms && c.label)) rows.splice(rows[0]?.id === "name" ? 1 : 0, 0, NUMBER_ROW);
+  for (const o of g.own ?? []) { const k = o.after === "^" ? 0 : rows.findIndex((r) => r.id === o.after) + 1; rows.splice(k > 0 || o.after === "^" ? k : rows.length, 0, { id: o.id, name: o.name, own: true }); }
+  // Below the components, the numbers under them, and the text under the arrow that makes no column (a yield,
+  // "reflux, 4 h").
+  const under = [...(m.captions ?? []).filter((c) => c.under?.some((i) => r.atoms.includes(i))).map((c) => d.captionBox(c.id)?.[1]), ...own.flatMap((st) => st.below.map((p) => p.box[1]))].filter((y): y is number => y !== undefined);
+  // A step's table goes under the one before it.
+  const rh = d.captionSize * d.perPt * 0.9 * 1.6 * f, top = Math.min(...cols.map((c) => c.low), ...under, made ? made.bottom - 0.5 * rh + 0.9 * f : Infinity) - 0.9 * f;
+  // The row names end a little before the first column; the rules start at the longest name.
+  const left = Math.min(...cols.map((c) => c.x)) - width / 2 - 0.3 * f;
+  // A name's width, in its characters' own styles where its cell has some (Grid.runs).
+  const wideAt = (t: string, row: string, k: string) => { const own = runsFor(g.runs?.[row]?.[k], t); return own ? own.reduce((w, r) => w + d.nameWidth(r.text, r.script ? 0.75 * size : size, !!r.bold), 0) : d.nameWidth(t, size); };
+  const nameOf = (row: GridRow) => g.text?.[row.id]?.["#"] ?? row.name, names = Math.max(...rows.map((row) => wideAt(nameOf(row), row.id, "#")));
+  // Every cell: its component and row, its middle, top and width, for picking and typing in it. As rows (Grid.layout),
+  // the reagents each take a row and the products a section of their own under them, each section with its title and
+  // the names of its columns; the first column names each component by its compound number or its text.
+  type Cell = { key: string; row: string; x: number; y: number; w: number; h: number; product: boolean };
+  type Text = { text: string; x: number; y: number; anchor: "start" | "middle"; bold?: true; formula?: true };
+  const wrapped = new Map<string, string[]>();
+  let rowsAt: number | undefined, cells: Cell[] = [], texts: Text[] | undefined, rules: [number, number, number][] | undefined, sections: { title: string; product: boolean; fields: GridRow[]; comps: typeof cols }[] | undefined;
+  // Each line by its id, so one can be taken out (Grid.hidden.lines): in columns, top and bottom; as rows, each
+  // section's three (a over its names, b under them, c at its foot).
+  const rulings: { id: string; a: number; b: number; y: number }[] = [];
+  if (g.layout === "rows") {
+    const wide = (t: string, bold = false) => d.nameWidth(t, size, bold);
+    // A product's row: what it is, its expected mass, the mass measured and the yield; its equivalents only when typed.
+    const ownEquiv = cols.some((c) => c.product && c.typed.equiv !== undefined), fits = (row: (typeof rows)[number], product: boolean) => row.product !== !product && row.id !== "name" && !(product && (row.id === "expectedMoles" || (row.id === "equiv" && !ownEquiv)));
+    sections = ([[false, "Reagents"], [true, "Products"]] as const).map(([product, title]) => ({ product, title, fields: rows.filter((row) => fits(row, product)), comps: cols.filter((c) => c.product === product) })).filter((sec) => sec.comps.length && sec.fields.length);
+    // The table stands centred under the reaction.
+    const nameW = Math.max(...sections.flatMap((sec) => [wide(sec.title, true), ...sec.comps.map((c) => wideAt(g.text?.name?.[c.key] ?? nameText(c, true), "name", c.key))])) + 0.4 * f;
+    const widths = sections.map((sec) => sec.fields.map((row) => Math.max(width, wideAt(nameOf(row), row.id, "#") + 0.4 * f)));
+    const x0 = (Math.min(...cols.map((c) => c.x)) + Math.max(...cols.map((c) => c.x))) / 2 - (nameW + Math.max(0, ...widths.map((ws) => ws.reduce((a, b) => a + b, 0)))) / 2;
+    rowsAt = x0;
+    let y = top;
+    texts = []; rules = [];
+    for (const [s, sec] of sections.entries()) {
+      let x = x0 + nameW;
+      const at = widths[s].map((w) => { x += w; return [x - w / 2, w]; });
+      rules.push([x0, x, y]);
+      rulings.push({ id: `${s}a`, a: x0, b: x, y });
+      // The section's title, then each quantity's name (a cell of its own, key "#" and the section, to type over or delete).
+      texts.push({ text: sec.title, x: x0, y, anchor: "start", bold: true });
+      cells.push(...sec.fields.map((row, j) => ({ key: `#${s}`, row: row.id, x: at[j][0], y, w: at[j][1], h: rh, product: sec.product })));
+      y -= rh;
+      rules.push([x0, x, y]);
+      rulings.push({ id: `${s}b`, a: x0, b: x, y });
+      for (const c of sec.comps) {
+        cells.push({ key: c.key, row: "name", x: x0 + nameW / 2, y, w: nameW, h: rh, product: c.product }, ...sec.fields.map((row, j) => ({ key: c.key, row: row.id, x: at[j][0], y, w: at[j][1], h: rh, product: c.product })));
+        y -= rh;
+      }
+      rules.push([x0, x, y]);
+      rulings.push({ id: `${s}c`, a: x0, b: x, y });
+      y -= 0.5 * rh;
+    }
+  } else {
+    // Each row's name is a cell too (key "#"), from where the names start to the first column.
+    // A name too wide for its column goes on more lines, and its row is as tall as its longest.
+    const nameW = names + 0.2 * f, x1 = Math.max(...cols.map((c) => c.x)) + width / 2;
+    if (rows.some((row) => row.id === "name")) for (const c of cols) { const t = g.text?.name?.[c.key] ?? nameText(c, false); if (t) wrapped.set(c.key, broken(t, width - 0.3 * f, font, (x) => d.nameWidth(x, size))); }
+    const tall = rh + 0.75 * rh * (Math.max(1, ...[...wrapped.values()].map((l) => l.length)) - 1), tops: number[] = [];
+    rows.reduce((y, row) => (tops.push(y), y - (row.id === "name" ? tall : rh)), top);
+    const hOf = (row: GridRow) => (row.id === "name" ? tall : rh);
+    cells = rows.flatMap((row, k) => [{ key: "#", row: row.id, x: left - nameW / 2, y: tops[k], w: nameW, h: hOf(row), product: false }, ...cols.map((c) => ({ key: c.key, row: row.id, x: c.x, y: tops[k], w: width, h: hOf(row), product: c.product }))]);
+    rulings.push({ id: "top", a: left - nameW, b: x1, y: top }, { id: "bottom", a: left - nameW, b: x1, y: top - rows.reduce((h, row) => h + hOf(row), 0) });
+  }
+  // The conditions block, right of the table: a line for each condition with a value (Temperature, Time, Atmosphere,
+  // Other), its name and then its value. On an experiment page the first table's Temperature and Time are the page's
+  // own (its details block), so they show once, there.
+  const page = d.experiment && first, right = rules ? Math.max(...rules.map((r) => r[1])) : Math.max(...cols.map((c) => c.x)) + width / 2;
+  // On the page, its own Temperature and Time win; the arrow's show only where the page has none.
+  const said = (k: (typeof CONDITIONS)[number][0]) => (page && (k === "temperature" || k === "time") ? (g.conditions?.[k] || d.details?.[k] ? undefined : written[k]) : g.conditions?.[k] ?? (k === "other" ? undefined : written[k]));
+  const lines = CONDITIONS.filter(([k]) => said(k)).map(([k, name], j) => ({ key: k, name, value: said(k)!, y: top - j * rh }));
+  const at = right + 0.6 * f, valueAt = at + Math.max(0, ...lines.map((l) => d.nameWidth(l.name, size))) + 0.4 * f;
+  const block = lines.length ? { lines, at, valueAt, right: valueAt + Math.max(...lines.map((l) => d.nameWidth(l.value, size))) } : undefined;
+  // The table's foot: its last rule (as rows), or its last row; or the block's last line when that is lower.
+  const foot = rules ? rules[rules.length - 1]?.[2] ?? top : Math.min(top, ...cells.map((c) => c.y - c.h)), bottom = Math.min(foot, ...lines.map((l) => l.y - rh));
+  return { arrow: g.arrow, all, cols, rows, more, wrapped, foot, solved, limiting, conc: g.conc, roles, taken, block, page, top, bottom, rh, left, width, start: rowsAt ?? left - names - 0.2 * f, f, colour: g.colour,
+    hiding: !!(more.length || hidden.rows?.length || hidden.cols?.length || hidden.lines?.length || Object.keys(hidden.cells ?? {}).length), cells, texts, rules, sections, rulings,
+    text: g.text, runs: g.runs, own: g.own, gone: hidden.cells, goneLines: hidden.lines, free: g.free };
+}
+
+export type GridView = NonNullable<ReturnType<typeof layGrid>>;
+// A name's widest piece that has no place to break, and its lines in a column, kept by the name, the column's width and
+// the font (its size and the width of an M), as the table is laid out again on every change.
+const memo = <T>() => { let font = "", map = new Map<string, T>(); return (f: string) => (f === font && map.size < 500 ? map : ((font = f), (map = new Map()))); };
+const widths = memo<number>(), lineSets = memo<string[]>();
+function widest(text: string, font: string, width: (t: string) => number) {
+  const k = widths(font);
+  let w = k.get(text);
+  if (w === undefined) k.set(text, (w = Math.max(0, ...text.split(/[\s,)\]-]/).map(width))));
+  return w;
+}
+function broken(text: string, max: number, font: string, width: (t: string) => number) {
+  const k = lineSets(`${font}|${max}`);
+  let l = k.get(text);
+  if (!l) k.set(text, (l = breakText(text, max, width)));
+  return l;
+}
+// A component's name: in columns, a structure's name and a reagent's text; as rows, its compound number or text first
+// (the first column says which it is), else its name, else its formula.
+const bare = new Map<string, string>(), plainName = (t: string) => { let n = bare.get(t); if (n === undefined) { if (bare.size > 500) bare.clear(); bare.set(t, (n = reagentName(t))); } return n; };
+const nameText = (c: { atoms?: number[]; label?: string; name?: string; formula: string }, rows: boolean) => (rows ? c.label ?? c.name ?? c.formula : (c.atoms ? c.name : c.name ?? (c.label && plainName(c.label))) ?? "");
+// Grid.at: the table's corner (where its row names start, and its top) from its arrow's tail, in the arrow's scale. So
+// it stays where it was put while the reaction's structures change, and goes with the arrow when the reaction moves.
+export const anchorOf = (m: Mol, arrow: number) => m.arrows?.find((a) => a.id === arrow)?.from;
+function placed(m: Mol, g: Grid, v: GridView): GridView {
+  const a = g.at && anchorOf(m, g.arrow);
+  return a ? shiftView(v, [a[0] + g.at![0] * v.f - v.start, a[1] + g.at![1] * v.f - v.top]) : v;
+}
+// A table in the selection: its id among the picked objects (Editor.tsx picked), from its arrow's. Ids of objects are 0
+// or more, so a table's is below 0.
+export const TABLE = (arrow: number) => -1 - arrow;
+export const tableOf = (id: number) => (id < 0 ? -1 - id : undefined);
+// A table moved by hand (Grid.free) keeps its place on the page when its reaction moves: when an edit moves its arrow's
+// tail and leaves Grid.at as it was (the same array), Grid.at takes the move back. An edit that moves the table with its
+// arrow gives it a new Grid.at.
+export function keepPlace(before: Mol, after: Mol): Mol {
+  if (!after.grids?.some((g) => g.free && g.at)) return after;
+  let changed = false;
+  const grids = after.grids.map((g) => {
+    const was = g.free && g.at && before.grids?.find((x) => x.arrow === g.arrow), a = was && was.at === g.at ? anchorOf(before, g.arrow) : undefined, b = a && anchorOf(after, g.arrow);
+    if (!a || !b || (a[0] === b[0] && a[1] === b[1])) return g;
+    const f = scaleOf(after.arrows?.find((x) => x.id === g.arrow) ?? {});
+    changed = true;
+    return { ...g, at: [g.at![0] - (b[0] - a[0]) / f, g.at![1] - (b[1] - a[1]) / f] as [number, number] };
+  });
+  return changed ? { ...after, grids } : after;
+}
+// The table's Grid.at once moved by d (drawing units) from where it is drawn.
+export const movedAt = (m: Mol, v: GridView, d: [number, number]): [number, number] | undefined => {
+  const a = anchorOf(m, v.arrow);
+  return a && [(v.start + d[0] - a[0]) / v.f, (v.top + d[1] - a[1]) / v.f];
+};
+// A table as rows that would pass the right edge the table keeps inside (fit) moves left to it, and one that would pass
+// the left edge (fitLeft) moves right to it, unless it was put by hand (free: not). A conditions block that would pass
+// the right edge goes under the table, from its left, half a row clear.
+function fitted(v: GridView, fit?: number, free = false, fitLeft?: number): GridView {
+  const over = fit !== undefined && free && v.rules?.length ? Math.max(...v.rules.map((r) => r[1])) - fit : 0;
+  const short = fitLeft !== undefined && free && v.rules?.length ? fitLeft - (v.rules[0][0] - Math.max(0, over)) : 0;
+  if (over > 0 || short > 0) v = shiftView(v, [Math.max(0, short) - Math.max(0, over), 0]);
+  const b = v.block, left = v.rules?.[0]?.[0] ?? v.start;
+  if (fit === undefined || !b || b.right <= fit || left >= fit) return v;
+  const foot = v.foot, lines = b.lines.map((l, j) => ({ ...l, y: foot - (0.5 + j) * v.rh }));
+  return { ...v, block: { lines, at: left, valueAt: left + b.valueAt - b.at, right: left + b.right - b.at }, bottom: Math.min(foot, lines[lines.length - 1].y - v.rh) };
+}
+// A table drawn d (drawing units) from where it was laid out.
+export function shiftView(v: GridView, [dx, dy]: [number, number]): GridView {
+  if (!dx && !dy) return v;
+  const xy = <T extends { x: number; y: number }>(c: T) => ({ ...c, x: c.x + dx, y: c.y + dy });
+  return { ...v, cols: v.cols.map((c) => ({ ...c, x: c.x + dx })), cells: v.cells.map(xy), texts: v.texts?.map(xy), rules: v.rules?.map(([a, b, h]): [number, number, number] => [a + dx, b + dx, h + dy]), rulings: v.rulings.map((l) => ({ ...l, a: l.a + dx, b: l.b + dx, y: l.y + dy })),
+    block: v.block && { ...v.block, at: v.block.at + dx, valueAt: v.block.valueAt + dx, right: v.block.right + dx, lines: v.block.lines.map((l) => ({ ...l, y: l.y + dy })) },
+    top: v.top + dy, bottom: v.bottom + dy, foot: v.foot + dy, left: v.left + dx, start: v.start + dx };
+}
+export const ROLE_NAMES: Record<GridRole, string> = { reactant: "Reactant", catalyst: "Catalyst", solvent: "Solvent" };
+// A column's role set: kept by its key. A table from an older Octet (no roles) first keeps each known solvent as a
+// reactant, so only the column the user changed changes.
+export function setRole(g: Grid, v: Pick<GridView, "all" | "limiting">, key: string, role: GridRole): Partial<Grid> {
+  const roles: Record<string, GridRole> = g.roles ?? Object.fromEntries(v.all.filter((c) => !c.product && c.solvent).map((c) => [c.key, "reactant" as const]));
+  return { roles: { ...roles, [key]: role }, ...(role === "solvent" && v.limiting === key ? { limiting: undefined } : {}) };
+}
+// One table for each step of a scheme (all: its arrows), or one for the scheme again (Analyse Stoichiometry's One table
+// for each step and One table for the scheme), with the other grids as they are. For each step: every arrow gets its
+// own, the scheme's table giving its reactants' values to the first step and its products' to the last. For the
+// scheme: the first step's table covers the whole scheme again, with the first step's reactants' values and the last
+// step's products'.
+export function stepGrids(grids: Grid[], all: number[]): Grid[] {
+  const own = grids.filter((g) => all.includes(g.arrow)), rest = grids.filter((g) => !all.includes(g.arrow));
+  const side = (g: Grid | undefined, s: string) => Object.fromEntries(Object.entries(g?.typed ?? {}).filter(([k]) => k[0] === s));
+  // A step's grid: its own, or the one an arrow added to the scheme since was given (gridViews).
+  const gridOf = (a: number) => own.find((g) => g.arrow === a && g.step) ?? own.find((g) => g.arrow === a);
+  if (own.some((g) => g.step)) {
+    const { step: _, ...first } = gridOf(all[0]) ?? ({ arrow: all[0], typed: {} } as Grid);
+    return [...rest, { ...first, typed: { ...side(first, "r"), ...side(gridOf(all[all.length - 1]), "p") } }];
+  }
+  // The scheme's table is its first grid, as drawn.
+  const whole = own[0];
+  return [...rest, ...all.map((a, k): Grid => ({ ...(k === 0 && whole ? whole : { roles: {} }), arrow: a, typed: { ...(k === 0 ? side(whole, "r") : {}), ...(k === all.length - 1 ? side(whole, "p") : {}) }, step: true }))];
+}
+// A grid as the editor changes it: what was typed, the roles and the marks, each by the keys of the columns it has now
+// (keyColumns), so values matched by order are kept by key and nothing grows past what readGrid reads.
+export function keptGrid(g: Grid, v: GridView): Grid {
+  const keys = new Set(v.all.map((c) => c.key)), own = <T>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([k]) => keys.has(k)));
+  return { ...g, typed: Object.fromEntries(v.all.filter((c) => Object.keys(c.typed).length).map((c) => [c.key, c.typed])), limiting: v.limiting,
+    ...(v.roles ? { roles: own(v.roles) } : {}), ...(v.taken ? { taken: own(v.taken) } : {}) };
+}
+// A cell's text, and whether it was typed (typed values show bold, worked-out ones plain, as ChemDraw's grid does).
+// taken: the amount measured out, a reactant's Mass or Volume (Grid.taken), drawn red and underlined.
+type Values = { solved: Record<string, Solved>; limiting?: string; taken?: Record<string, "mass" | "volume">; own?: GridOwnRow[]; conc?: number };
+type Column = { key: string; product: boolean; formula: string; mw: number; atoms?: number[]; label?: string; name?: string; cas?: string; role?: GridRole; given?: number; typed: Partial<Record<Field, number>> };
+export function cellText(v: Values, c: Column, row: GridRow): { text: string; typed?: boolean; taken?: true } {
+  const s = v.solved[c.key];
+  const fd = row.id === "mass" || row.id === "volume" ? row.id : undefined;
+  if (fd && !c.product && v.taken?.[c.key] === fd) return { text: formatAmount(s?.[fd], fd), typed: c.typed[fd] !== undefined, taken: true };
+  if (row.id === "formula") return { text: c.formula };
+  if (row.id === "cas") return { text: c.cas ?? "" };
+  if (row.id === "name") return { text: nameText(c, false) };
+  if (row.id === "number") return { text: c.atoms ? c.label ?? "" : "" };
+  if (row.own) return { text: v.own?.find((o) => o.id === row.id)?.values?.[c.key] ?? "" };
+  if (row.id === "role") return { text: c.product ? "Product" : ROLE_NAMES[c.role ?? "reactant"] };
+  if (row.id === "mw") return { text: c.mw ? formatAmount(c.mw, "mw") : "" };
+  if (row.id === "limiting") return { text: c.product ? "" : v.limiting === c.key ? "Yes" : "" };
+  if (row.product !== c.product && row.product !== undefined) return { text: "" };
+  if (row.id === "expected") return { text: formatAmount(s?.expectedMass, "mass"), typed: c.typed.mass !== undefined };
+  if (row.id === "expectedMoles") return { text: formatAmount(s?.expectedMoles, "moles") };
+  if (row.id === "yield") return { text: formatAmount(s?.yield, "yield") };
+  // Concentration: the one typed, bold, until amounts give it; worked out (plain) when every solvent's amount is typed.
+  if (row.id === "conc") return c.role === "solvent" ? { text: formatAmount(s?.conc ?? v.conc, "molarity"), typed: v.conc !== undefined && (s?.conc === undefined || Math.abs(s.conc / v.conc - 1) < 1e-9) } : { text: "" };
+  // Equivalents written in the scheme ("1.2 equiv" by a structure, "K2CO3 (2 eq.)") were typed too.
+  if (row.id === "equiv" && !c.product) return { text: formatAmount(s?.equiv, c.role === "catalyst" ? "mol%" : "equiv"), typed: c.typed.equiv !== undefined || c.given !== undefined };
+  if (!row.field || (c.product && !["purity", "measured", "equiv"].includes(row.field))) return { text: "" };
+  return { text: formatAmount(s?.[row.field as keyof typeof s] as number | undefined, row.field), typed: c.typed[row.field] !== undefined };
+}
+// A cell as shown: blank when hidden (Grid.hidden.cells), else the text typed over it (Grid.text), a row's name (a key
+// starting "#"), a component's name as rows (row "name"), a row of the user's own, the compound's number, or the value
+// worked out (cellText). formula: drawn as a formula (subscript counts); bold: drawn bold, as a typed value is. runs:
+// its characters' own styles (Grid.runs), while they join to the text shown; each character's whole style.
+export const NAME_ROW: GridRow = { id: "name", name: "" };
+export const rowOf = (v: Pick<GridView, "rows">, id: string): GridRow | undefined => v.rows.find((r) => r.id === id) ?? (id === "name" ? NAME_ROW : GRID_ROWS.find((r) => r.id === id));
+type Shown = { text: string; typed?: boolean; taken?: true; bold?: true; formula?: true; runs?: TextRun[] };
+// Runs count while they join to the text shown, kept or worked out (readGrid keeps both).
+export function shownCell(v: GridView, key: string, row: GridRow): Shown {
+  const k = key[0] === "#" ? "#" : key, out = cellShown(v, key, row), runs = v.runs && runsFor(v.runs[row.id]?.[k], out.text);
+  return runs ? { ...out, runs } : out;
+}
+function cellShown(v: GridView, key: string, row: GridRow): Shown {
+  const head = key[0] === "#";
+  if (v.gone?.[row.id]?.includes(head ? "#" : key)) return { text: "" };
+  if (head) return { text: row.own ? row.name : v.text?.[row.id]?.["#"] ?? row.name };
+  const typed = v.text?.[row.id]?.[key];
+  if (typed !== undefined) return { text: typed, typed: true, ...(row.id === "formula" || row.id === "name" ? { formula: true as const } : {}) };
+  const c = v.cols.find((x) => x.key === key);
+  if (!c) return { text: "" };
+  if (row.id === "name") return { text: nameText(c, !!v.sections), formula: true };
+  return { ...cellText(v, c, row), ...(row.id === "formula" ? { formula: true as const } : {}), ...(row.id === "number" ? { bold: true as const } : {}) };
+}
+// Make static: the table as ordinary text and lines where it is drawn, each its own object to pick and delete alone (Sam,
+// 13 November 2026: no group), and its grids go (for a table of
+// the whole reaction, every one of the reaction's arrows: arrows). Each text as drawn: a row's name right-aligned, a
+// component's name as rows from the left, the rest centred, bold where it is bold, formulas with their subscripts.
+// size: the document's caption size (pt); perPt: drawing units in a point; id: the first free object id.
+// The first column (the row names; as rows, the compounds), drawn in Octet's light blue: [left, bottom, right, top].
+export const HEAD_FILL = "#DCE4F6", HEAD_FILL_DARK = "#24335A"; // brand-mist, light and dark
+export function headSpan(v: GridView): Box | undefined {
+  const head = v.cells.filter((c) => (v.sections ? c.row === "name" && c.key[0] !== "#" : c.key === "#"));
+  if (!head.length) return undefined;
+  const x0 = Math.min(...head.map((c) => c.x - c.w / 2)) - (v.sections ? 0 : 0.1 * v.f), x1 = v.sections ? Math.max(...head.map((c) => c.x + c.w / 2)) : Math.min(...v.cols.map((c) => c.x)) - v.width / 2;
+  return [x0, Math.min(...head.map((c) => c.y - c.h)), x1, Math.max(...head.map((c) => c.y))];
+}
+export function staticTable(m: Mol, v: GridView, d: { size: number; perPt: number; id: number; arrows: number[] }): Mol {
+  const pt = d.size * 0.9 * v.f, baseline = (top: number) => top - 0.5 * v.rh - 0.35 * pt * d.perPt;
+  let id = d.id;
+  const captions: Caption[] = [], lines: Arrow[] = [], tint = v.colour ? { colour: v.colour } : {};
+  // own: the cell's own styles (Grid.runs), which are each character's whole style.
+  const write = (text: string, x: number, y: number, align: Caption["align"], bold?: boolean, formula?: boolean, own?: TextRun[]) => {
+    if (own) captions.push({ id: id++, text, x, y: baseline(y), align, size: pt, ...tint, runs: formula ? formulaOver(own) : own });
+    else if (text) captions.push({ id: id++, text, x, y: baseline(y), align, size: pt, ...(bold ? { bold: true } : {}), ...tint, ...(formula ? { runs: formulaRuns([{ text, ...(bold ? { bold: true } : {}) }]) } : {}) });
+  };
+  for (const l of v.rulings) if (!v.goneLines?.includes(l.id)) lines.push({ id: id++, kind: "line", from: [l.a, l.y], to: [l.b, l.y], ...tint, ...(v.f !== 1 ? { scale: v.f } : {}) });
+  for (const t of v.texts ?? []) write(t.text, t.x, t.y, t.anchor === "start" ? "left" : "centre", t.bold);
+  for (const c of v.cells) {
+    const row = rowOf(v, c.row), s = row && shownCell(v, c.key, row), head = c.key === "#";
+    const left = c.row === "name" && !!v.sections, lines = !head && !left && !s?.runs && c.row === "name" && !v.text?.name?.[c.key] ? v.wrapped.get(c.key) : undefined;
+    if (s) write(lines ? lines.join("\n") : s.text, head ? v.left : left ? c.x - c.w / 2 : c.x, c.y, head ? "right" : left ? "left" : "centre", !!(s.typed || s.bold), !!s.formula, s.runs);
+  }
+  for (const l of v.block?.lines ?? []) { write(l.name, v.block!.at, l.y, "left"); write(l.value, v.block!.valueAt, l.y, "left", false, true); }
+  const g = m.grids?.find((x) => x.arrow === v.arrow), h = headSpan(v), fill: Shape[] = h ? [{ id: id++, kind: "box", fill: "solid", colour: HEAD_FILL, from: [h[0], h[3]], to: [h[2], h[1]] }] : [];
+  return { ...m, shapes: [...fill, ...(m.shapes ?? [])], captions: [...(m.captions ?? []), ...captions], arrows: [...(m.arrows ?? []), ...lines], grids: m.grids?.filter((x) => x !== g && (g?.step || x.step || !d.arrows.includes(x.arrow))) };
+}
+// Copy table: the table as shown, as tab-separated text for a spreadsheet or a document. In columns, a row naming the
+// components (compound number, text or formula), then a row for each row shown; as rows, each section's title and
+// quantities, then a row for each component. Then the conditions, a line each (lines: name and value). Hidden rows and
+// columns are left out. Each value is one line, sheetSafe.
+export function gridTsv(v: GridView, lines: [string, string][] = v.block?.lines.map((l) => [l.name, l.value]) ?? []): string {
+  const name = (c: GridView["cols"][number]) => (v.sections ? shownCell(v, c.key, NAME_ROW).text : v.text?.name?.[c.key] ?? nameText(c, true));
+  const table = v.sections
+    ? v.sections.flatMap((sec, k) => [...(k ? [[]] : []), [sec.title, ...sec.fields.map((row) => shownCell(v, "#", row).text)], ...sec.comps.map((c) => [name(c), ...sec.fields.map((row) => shownCell(v, c.key, row).text)])])
+    : [["", ...v.cols.map(name)], ...v.rows.map((row) => [shownCell(v, "#", row).text, ...v.cols.map((c) => shownCell(v, c.key, row).text)])];
+  const all: string[][] = [...table, ...(lines.length ? [[], ...lines] : [])];
+  return all.map((r) => r.map((x) => sheetSafe(x.replace(/[\t\r\n]+/g, " "))).join("\t")).join("\n") + "\n";
+}
+// Hide empty rows: the rows shown with no value in any column shown.
+export const emptyRows = (v: GridView) => v.rows.filter((row) => !row.own && !v.cols.some((c) => shownCell(v, c.key, row).text)).map((row) => row.id);
+
+
+// ——— The table writes to the scheme ———
+// The scheme holds the chemistry and the table shows it (gridViews), so a Name, CAS number or Equivalents typed in the
+// table changes the scheme, and the table follows. A compound number does the same (Editor.tsx gridNumber).
+type Col = GridView["all"][number];
+// A grid with a column's key changed (a compound redrawn, a reagent's text changed): what was typed, set and styled for
+// it goes with it.
+export function rekeyGrid(g: Grid, from: string, to: string): Grid {
+  if (from === to) return g;
+  const move = <T>(r?: Record<string, T>) => { if (!r || !(from in r)) return r; const { [from]: x, ...rest } = r; return { ...rest, [to]: x }; };
+  const cells = <T>(r?: Record<string, Record<string, T>>) => r && Object.fromEntries(Object.entries(r).map(([row, c]) => [row, move(c)!]));
+  return { ...g, typed: move(g.typed)!, ...(g.limiting === from ? { limiting: to } : {}), ...(g.roles ? { roles: move(g.roles) } : {}), ...(g.taken ? { taken: move(g.taken) } : {}),
+    ...(g.text ? { text: cells(g.text) } : {}), ...(g.runs ? { runs: cells(g.runs) } : {}), ...(g.hidden?.cols ? { hidden: { ...g.hidden, cols: g.hidden.cols.map((k) => (k === from ? to : k)) } } : {}) };
+}
+// A reagent's text with its item changed: the caption's text, its characters keeping their styles.
+export function withItem(m: Mol, c: Col, item: string): Mol {
+  const cap = c.caption === undefined ? undefined : m.captions?.find((x) => x.id === c.caption), at = cap && c.item ? cap.text.indexOf(c.item) : -1;
+  if (!cap || at < 0 || item === c.item) return m;
+  const text = cap.text.slice(0, at) + item + cap.text.slice(at + c.item!.length), runs = cap.runs && edited(runsOf(cap), text);
+  return updateCaption(m, cap.id, { text, runs });
+}
+// A reagent's text with no amount in it, and with one: "K2CO3 (2 eq.)" and "1.5 equiv K2CO3" are K2CO3, then
+// "K2CO3 (1.2 equiv)" or "Pd(PPh3)4 (5 mol%)".
+const AMOUNT_AFTER = /\s*\(\s*(?:\d+(?:\.\d+)?|\.\d+)\s*(?:equiv\.?|eq\.?|equivalents?|mol\s?%)\s*\)\s*$/i, AMOUNT_BEFORE = /^\s*(?:\d+(?:\.\d+)?|\.\d+)\s*(?:equiv\.?|eq\.?|equivalents?|mol\s?%)\s+/i;
+export const amountText = (equiv: number, catalyst: boolean) => (catalyst ? `${+(equiv * 100).toFixed(2)} mol%` : `${+equiv.toFixed(3)} equiv`);
+// Equivalents typed in the table (undefined: cleared), written where the scheme says them: by a structure, as its own
+// text under it (the text there already changes); in a reagent's text, after its name. catalyst: as a loading. The
+// grid's key for a reagent whose text changed follows it, and its other amounts go (equivalents are one of four ways to
+// say how much).
+export function withEquiv(m: Mol, v: GridView, key: string, equiv: number | undefined, catalyst: boolean): Mol {
+  const c = v.all.find((x) => x.key === key);
+  if (!c) return m;
+  let out = m, to = key;
+  const text = equiv === undefined ? "" : amountText(equiv, catalyst);
+  if (c.atoms) {
+    const cap = c.amount === undefined ? undefined : m.captions?.find((x) => x.id === c.amount);
+    if (cap) out = text ? updateCaption(out, cap.id, { text, runs: undefined }) : deleteGraphics(out, new Set([cap.id]));
+    else if (text) out = addCaption(out, { text, x: c.x, y: c.low - 0.9 * v.f, align: "centre", chemical: false })[0];
+  } else if (c.item) {
+    const plain = c.item.replace(AMOUNT_AFTER, "").replace(AMOUNT_BEFORE, ""), item = text ? `${plain} (${text})` : plain;
+    out = withItem(out, c, item);
+    if (out !== m) to = `${key[0]}:"${item}"`;
+  }
+  const grids = out.grids?.map((g) => {
+    if (g.arrow !== v.arrow) return g;
+    const { mass: _m, moles: _n, volume: _v, equiv: _e, ...rest } = g.typed[key] ?? {}, { [key]: _t, ...taken } = g.taken ?? {};
+    return rekeyGrid({ ...g, typed: { ...g.typed, [key]: rest }, ...(g.taken ? { taken } : {}) }, key, to);
+  });
+  return { ...out, grids };
+}

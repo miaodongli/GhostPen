@@ -1,0 +1,33 @@
+Octet Draw
+Copyright 2026 Sam Ellis
+
+This product includes software made by Sam Ellis (https://octet.software).
+
+If you use Octet Draw in work that you publish, please cite it. The citation
+is in CITATION.cff at https://github.com/SamChemMan/Octet-Draw.
+
+GhostPen
+Copyright (c) 2026 GhostPen contributors
+
+GhostPen is licensed under the Apache License, Version 2.0 (see LICENSE).
+Third-party components retain their own licenses and attributions.
+
+Octet Draw source in src/octet/ is based on revision
+d5b9500fef97890bce0e5977b60a7e5f06162bb5 and remains under Apache-2.0,
+subject to the component notices below. GhostPen modifications are
+identified in the affected files. The Octet Draw notice above is retained.
+
+- The Indigo geometry port in clean2d.ts credits EPAM Systems.
+  The bundled Indigo engine (indigo-ketcher) is also Apache-2.0.
+  GhostPen translates the engine with Binaryen for the CLI and web editor.
+- The ReShiki contributions in nicknamedata.ts and stereonames.ts are
+  copyright 2026 Ameyanagi and ReShiki contributors, used under Apache-2.0.
+- The steroid reference order in stereonames.ts comes from OPSIN,
+  copyright 2017 Daniel Lowe. Its MIT terms accompany this notice in OPSIN.txt.
+- The Specelys plugin SDK v1 (sps-plugin/v1.js) is used under Apache-2.0
+  in the SPS plugin. The standalone editor does not include the SDK.
+- DejaVu and GhostPen SC (a renamed subset of Noto Sans CJK SC Regular)
+  retain the font licenses supplied with them. The web builds repack
+  these fonts as WOFF2.
+
+A copy of the Apache License for the above components is in Apache-2.0.txt.

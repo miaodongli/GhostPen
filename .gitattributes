@@ -1,0 +1,7 @@
+# Keep the verified inline SDK, artwork, and archive inputs byte-identical on Windows.
+* text=auto eol=lf
+*.ttf binary
+*.otf binary
+*.png binary
+*.ico binary
+*.icns binary

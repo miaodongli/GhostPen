@@ -1,0 +1,37 @@
+[package]
+name = "ghostpen"
+version = "0.5.0"
+description = "Offline chemical drawing"
+edition = "2021"
+license = "Apache-2.0"
+
+[build-dependencies]
+sha2 = "0.11"
+rquickjs = { version = "0.15", features = ["array-buffer"] }
+miniz_oxide = "0.9"
+tauri-build = { version = "2", optional = true , features = [] }
+
+[dependencies]
+tauri = { version = "2", optional = true , features = [] }
+tauri-plugin-dialog = { version = "2", optional = true }
+tempfile = "3"
+sha2 = "0.11"
+base64 = "0.23"
+rusqlite = { version = "0.37", optional = true, features = ["bundled"] }
+serde = { version = "1", optional = true, features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+getrandom = "0.4"
+encoding_rs = "0.8"
+miniz_oxide = "0.9"
+ctrlc = { version = "3", features = ["termination"] }
+rquickjs = { version = "0.15", features = ["array-buffer"] }
+resvg = { version = "0.51", default-features = false, features = ["text", "system-fonts"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = { version = "0.22", optional = true }
+
+[features]
+default = ["desktop-app"]
+desktop-app = ["dep:tauri-build", "dep:tauri", "dep:tauri-plugin-dialog", "dep:rusqlite", "dep:glib", "dep:serde"]
+devtools = ["desktop-app", "tauri/devtools"]

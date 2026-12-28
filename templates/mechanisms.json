@@ -1,0 +1,4581 @@
+[
+  {
+    "id": "aldol",
+    "name": "羟醛缩合",
+    "nameEn": "Aldol condensation",
+    "keywords": "Aldol E1cB 羟醛 醛醇 脱水",
+    "description": "碱催化羟醛加成，随后通过 E1cB 消除脱水。",
+    "sourceNote": "https://openstax.org/books/organic-chemistry/pages/23-3-dehydration-of-aldol-products-synthesis-of-enones",
+    "revision": 3,
+    "document": {
+      "format": "ghostpen",
+      "version": 2,
+      "drawing": {
+        "format": "octet",
+        "version": 1,
+        "app": "0.5.0",
+        "structure": {
+          "atoms": [
+            {
+              "label": "C",
+              "x": 1.4,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 2.4,
+              "y": 0
+            },
+            {
+              "label": "O",
+              "x": 1.4,
+              "y": 1,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.5,
+              "y": -0.55,
+              "text": "R₁"
+            },
+            {
+              "label": "H",
+              "x": 3.1,
+              "y": 0.75
+            },
+            {
+              "label": "O",
+              "x": 4.25,
+              "y": 1.3,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130,
+                "pair2": 180
+              }
+            },
+            {
+              "label": "C",
+              "x": 10.7,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 11.7,
+              "y": 0,
+              "charge": -1,
+              "pairs": 1,
+              "angles": {
+                "pair0": 42
+              }
+            },
+            {
+              "label": "O",
+              "x": 10.7,
+              "y": 1,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 9.8,
+              "y": -0.55,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 1.4,
+              "y": -5
+            },
+            {
+              "label": "C",
+              "x": 2.4,
+              "y": -5,
+              "charge": -1,
+              "pairs": 1,
+              "angles": {
+                "pair0": 42
+              }
+            },
+            {
+              "label": "O",
+              "x": 1.4,
+              "y": -4,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.5,
+              "y": -5.55,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 4.8,
+              "y": -4.6
+            },
+            {
+              "label": "O",
+              "x": 4.8,
+              "y": -3.6,
+              "pairs": 2,
+              "angles": {
+                "pair0": 40,
+                "pair1": 140
+              }
+            },
+            {
+              "label": "C",
+              "x": 5.72,
+              "y": -5.12,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 3.93,
+              "y": -5.15,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 11,
+              "y": -4.8
+            },
+            {
+              "label": "O",
+              "x": 11,
+              "y": -3.8,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 10.13,
+              "y": -5.3,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 12,
+              "y": -4.8
+            },
+            {
+              "label": "C",
+              "x": 12.86,
+              "y": -5.3
+            },
+            {
+              "label": "C",
+              "x": 13.75,
+              "y": -4.8,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 13.84,
+              "y": -5.68,
+              "text": "R₃"
+            },
+            {
+              "label": "O",
+              "x": 12.86,
+              "y": -6.35,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130,
+                "pair2": 180
+              }
+            },
+            {
+              "label": "C",
+              "x": 1.4,
+              "y": -10
+            },
+            {
+              "label": "O",
+              "x": 1.4,
+              "y": -9,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.53,
+              "y": -10.5,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 2.4,
+              "y": -10
+            },
+            {
+              "label": "C",
+              "x": 3.26,
+              "y": -10.5
+            },
+            {
+              "label": "C",
+              "x": 4.15,
+              "y": -10,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 4.24,
+              "y": -10.88,
+              "text": "R₃"
+            },
+            {
+              "label": "O",
+              "x": 3.26,
+              "y": -11.55,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130,
+                "pair2": 180
+              }
+            },
+            {
+              "label": "O",
+              "x": 4.85,
+              "y": -11.6,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "H",
+              "x": 4.12,
+              "y": -12.25
+            },
+            {
+              "label": "C",
+              "x": 11,
+              "y": -10
+            },
+            {
+              "label": "O",
+              "x": 11,
+              "y": -9,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 10.13,
+              "y": -10.5,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 12,
+              "y": -10
+            },
+            {
+              "label": "C",
+              "x": 12.86,
+              "y": -10.5
+            },
+            {
+              "label": "C",
+              "x": 13.75,
+              "y": -10,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 13.84,
+              "y": -10.88,
+              "text": "R₃"
+            },
+            {
+              "label": "O",
+              "x": 12.86,
+              "y": -11.55,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 1.4,
+              "y": -16.65
+            },
+            {
+              "label": "O",
+              "x": 1.4,
+              "y": -15.65,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.53,
+              "y": -17.15,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 2.4,
+              "y": -16.65
+            },
+            {
+              "label": "C",
+              "x": 3.26,
+              "y": -17.15
+            },
+            {
+              "label": "C",
+              "x": 4.15,
+              "y": -16.65,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 4.24,
+              "y": -17.53,
+              "text": "R₃"
+            },
+            {
+              "label": "O",
+              "x": 3.26,
+              "y": -18.2,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "H",
+              "x": 2.88,
+              "y": -15.77
+            },
+            {
+              "label": "O",
+              "x": 4.8,
+              "y": -15.4,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130,
+                "pair2": 180
+              }
+            },
+            {
+              "label": "C",
+              "x": 10.05,
+              "y": -16.65
+            },
+            {
+              "label": "O",
+              "x": 10.05,
+              "y": -15.65,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 9.18,
+              "y": -17.15,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 11.05,
+              "y": -16.65,
+              "charge": -1,
+              "pairs": 1,
+              "angles": {
+                "pair0": 70
+              }
+            },
+            {
+              "label": "C",
+              "x": 11.91,
+              "y": -17.15
+            },
+            {
+              "label": "C",
+              "x": 12.8,
+              "y": -16.65,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 12.89,
+              "y": -17.53,
+              "text": "R₃"
+            },
+            {
+              "label": "O",
+              "x": 11.91,
+              "y": -18.2,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 18.15,
+              "y": -16.65
+            },
+            {
+              "label": "O",
+              "x": 18.15,
+              "y": -15.65,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 17.28,
+              "y": -17.15,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 19.15,
+              "y": -16.65
+            },
+            {
+              "label": "C",
+              "x": 20.01,
+              "y": -17.15
+            },
+            {
+              "label": "C",
+              "x": 20.9,
+              "y": -16.65,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 20.99,
+              "y": -17.53,
+              "text": "R₃"
+            }
+          ],
+          "bonds": [
+            {
+              "atoms": [
+                0,
+                2
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                0,
+                1
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                0,
+                3
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                1,
+                4
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                6,
+                8
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                6,
+                7
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                6,
+                9
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                12
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                10,
+                11
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                13
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                14,
+                15
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                14,
+                16
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                14,
+                17
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                18,
+                19
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                18,
+                20
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                18,
+                21
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                21,
+                22
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                22,
+                23
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                22,
+                24
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                22,
+                25
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                26,
+                27
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                26,
+                28
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                26,
+                29
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                29,
+                30
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                31
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                32
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                33
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                34,
+                35
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                36,
+                37
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                36,
+                38
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                36,
+                39
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                39,
+                40
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                40,
+                41
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                40,
+                42
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                40,
+                43
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                44,
+                45
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                44,
+                46
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                44,
+                47
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                47,
+                48
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                48,
+                49
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                48,
+                50
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                48,
+                51
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                47,
+                52
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                54,
+                55
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                54,
+                56
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                54,
+                57
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                57,
+                58
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                58,
+                59
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                58,
+                60
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                58,
+                61
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                62,
+                63
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                62,
+                64
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                62,
+                65
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                65,
+                66
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                66,
+                67
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                66,
+                68
+              ],
+              "type": 1
+            }
+          ]
+        },
+        "arrows": [
+          {
+            "kind": "curved",
+            "x1": 3.319,
+            "y1": 1.3,
+            "x2": 3.3,
+            "y2": 0.84,
+            "bend": 0.36,
+            "fromOn": {
+              "atom": 5,
+              "pair": "pair2"
+            },
+            "toOn": {
+              "atom": 4
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 2.75,
+            "y1": 0.445,
+            "x2": 2.53,
+            "y2": 0.15,
+            "bend": -0.4,
+            "fromOn": {
+              "bond": [
+                1,
+                4
+              ]
+            },
+            "toOn": {
+              "atom": 1
+            }
+          },
+          {
+            "kind": "equilibrium",
+            "x1": 6.3,
+            "y1": 0,
+            "x2": 8.8,
+            "y2": 0
+          },
+          {
+            "kind": "curved",
+            "x1": 2.6013,
+            "y1": -4.8188,
+            "x2": 4.63,
+            "y2": -4.51,
+            "bend": 0.43,
+            "fromOn": {
+              "atom": 11,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 14
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 4.9,
+            "y1": -4.1,
+            "x2": 4.97,
+            "y2": -3.67,
+            "bend": -0.42,
+            "fromOn": {
+              "bond": [
+                14,
+                15
+              ]
+            },
+            "toOn": {
+              "atom": 15
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 6.7,
+            "y1": -5,
+            "x2": 9.2,
+            "y2": -5
+          },
+          {
+            "kind": "curved",
+            "x1": 3.7606,
+            "y1": -10.9534,
+            "x2": 4.01,
+            "y2": -12.13,
+            "bend": -0.45,
+            "fromOn": {
+              "atom": 33,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 35
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 4.525,
+            "y1": -12.005,
+            "x2": 4.73,
+            "y2": -11.73,
+            "bend": 0.45,
+            "fromOn": {
+              "bond": [
+                34,
+                35
+              ]
+            },
+            "toOn": {
+              "atom": 34
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 6.7,
+            "y1": -10,
+            "x2": 9.2,
+            "y2": -10
+          },
+          {
+            "kind": "curved",
+            "x1": 3.869,
+            "y1": -15.4,
+            "x2": 3.03,
+            "y2": -15.65,
+            "bend": 0.4,
+            "fromOn": {
+              "atom": 53,
+              "pair": "pair2"
+            },
+            "toOn": {
+              "atom": 52
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 2.64,
+            "y1": -16.15,
+            "x2": 2.5,
+            "y2": -16.51,
+            "bend": -0.38,
+            "fromOn": {
+              "bond": [
+                47,
+                52
+              ]
+            },
+            "toOn": {
+              "atom": 47
+            }
+          },
+          {
+            "kind": "equilibrium",
+            "x1": 6,
+            "y1": -16.65,
+            "x2": 8.5,
+            "y2": -16.65
+          },
+          {
+            "kind": "curved",
+            "x1": 11.1426,
+            "y1": -16.3955,
+            "x2": 11.54,
+            "y2": -16.78,
+            "bend": 0.44,
+            "fromOn": {
+              "atom": 57,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "bond": [
+                57,
+                58
+              ]
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 11.97,
+            "y1": -17.675,
+            "x2": 12.1,
+            "y2": -18.18,
+            "bend": 0.46,
+            "fromOn": {
+              "bond": [
+                58,
+                61
+              ]
+            },
+            "toOn": {
+              "atom": 61
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 13.9,
+            "y1": -16.65,
+            "x2": 16.4,
+            "y2": -16.65
+          }
+        ],
+        "captions": [
+          {
+            "text": "1. 生成烯醇负离子",
+            "x": 0,
+            "y": 2.4,
+            "align": "left"
+          },
+          {
+            "text": "OH⁻",
+            "x": 7.55,
+            "y": 0,
+            "align": "centre",
+            "on": {
+              "arrow": 2,
+              "side": "above"
+            }
+          },
+          {
+            "text": "2. 羰基加成（烯醇负离子的碳负离子共振式）",
+            "x": 0,
+            "y": -2.6,
+            "align": "left"
+          },
+          {
+            "text": "加成",
+            "x": 7.95,
+            "y": -5,
+            "align": "centre",
+            "on": {
+              "arrow": 5,
+              "side": "above"
+            }
+          },
+          {
+            "text": "3. 醇盐质子化",
+            "x": 0,
+            "y": -8,
+            "align": "left"
+          },
+          {
+            "text": "H₂O",
+            "x": 7.95,
+            "y": -10,
+            "align": "centre",
+            "on": {
+              "arrow": 8,
+              "side": "above"
+            }
+          },
+          {
+            "text": "4. E1cB 消除（α-碳先脱质子，随后脱去氢氧根）",
+            "x": 0,
+            "y": -14,
+            "align": "left"
+          },
+          {
+            "text": "OH⁻",
+            "x": 7.25,
+            "y": -16.65,
+            "align": "centre",
+            "on": {
+              "arrow": 11,
+              "side": "above"
+            }
+          },
+          {
+            "text": "消除",
+            "x": 15.15,
+            "y": -16.65,
+            "align": "centre",
+            "on": {
+              "arrow": 14,
+              "side": "above"
+            }
+          },
+          {
+            "text": "− OH⁻",
+            "x": 15.15,
+            "y": -16.65,
+            "align": "centre",
+            "on": {
+              "arrow": 14,
+              "side": "below"
+            }
+          }
+        ]
+      },
+      "editor": {
+        "atoms": [
+          {
+            "id": "atom-0",
+            "pairs": {}
+          },
+          {
+            "id": "atom-1",
+            "pairs": {}
+          },
+          {
+            "id": "atom-2",
+            "pairs": {
+              "pair0": "atom-2-pair0",
+              "pair1": "atom-2-pair1"
+            }
+          },
+          {
+            "id": "atom-3",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-3"
+            }
+          },
+          {
+            "id": "atom-4",
+            "pairs": {}
+          },
+          {
+            "id": "atom-5",
+            "pairs": {
+              "pair0": "atom-5-pair0",
+              "pair1": "atom-5-pair1",
+              "pair2": "atom-5-pair2"
+            }
+          },
+          {
+            "id": "atom-6",
+            "pairs": {}
+          },
+          {
+            "id": "atom-7",
+            "pairs": {
+              "pair0": "atom-7-pair0"
+            }
+          },
+          {
+            "id": "atom-8",
+            "pairs": {
+              "pair0": "atom-8-pair0",
+              "pair1": "atom-8-pair1"
+            }
+          },
+          {
+            "id": "atom-9",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-9"
+            }
+          },
+          {
+            "id": "atom-10",
+            "pairs": {}
+          },
+          {
+            "id": "atom-11",
+            "pairs": {
+              "pair0": "atom-11-pair0"
+            }
+          },
+          {
+            "id": "atom-12",
+            "pairs": {
+              "pair0": "atom-12-pair0",
+              "pair1": "atom-12-pair1"
+            }
+          },
+          {
+            "id": "atom-13",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-13"
+            }
+          },
+          {
+            "id": "atom-14",
+            "pairs": {}
+          },
+          {
+            "id": "atom-15",
+            "pairs": {
+              "pair0": "atom-15-pair0",
+              "pair1": "atom-15-pair1"
+            }
+          },
+          {
+            "id": "atom-16",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-16"
+            }
+          },
+          {
+            "id": "atom-17",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-17"
+            }
+          },
+          {
+            "id": "atom-18",
+            "pairs": {}
+          },
+          {
+            "id": "atom-19",
+            "pairs": {
+              "pair0": "atom-19-pair0",
+              "pair1": "atom-19-pair1"
+            }
+          },
+          {
+            "id": "atom-20",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-20"
+            }
+          },
+          {
+            "id": "atom-21",
+            "pairs": {}
+          },
+          {
+            "id": "atom-22",
+            "pairs": {}
+          },
+          {
+            "id": "atom-23",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-23"
+            }
+          },
+          {
+            "id": "atom-24",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-24"
+            }
+          },
+          {
+            "id": "atom-25",
+            "pairs": {
+              "pair0": "atom-25-pair0",
+              "pair1": "atom-25-pair1",
+              "pair2": "atom-25-pair2"
+            }
+          },
+          {
+            "id": "atom-26",
+            "pairs": {}
+          },
+          {
+            "id": "atom-27",
+            "pairs": {
+              "pair0": "atom-27-pair0",
+              "pair1": "atom-27-pair1"
+            }
+          },
+          {
+            "id": "atom-28",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-28"
+            }
+          },
+          {
+            "id": "atom-29",
+            "pairs": {}
+          },
+          {
+            "id": "atom-30",
+            "pairs": {}
+          },
+          {
+            "id": "atom-31",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-31"
+            }
+          },
+          {
+            "id": "atom-32",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-32"
+            }
+          },
+          {
+            "id": "atom-33",
+            "pairs": {
+              "pair0": "atom-33-pair0",
+              "pair1": "atom-33-pair1",
+              "pair2": "atom-33-pair2"
+            }
+          },
+          {
+            "id": "atom-34",
+            "pairs": {
+              "pair0": "atom-34-pair0",
+              "pair1": "atom-34-pair1"
+            }
+          },
+          {
+            "id": "atom-35",
+            "pairs": {}
+          },
+          {
+            "id": "atom-36",
+            "pairs": {}
+          },
+          {
+            "id": "atom-37",
+            "pairs": {
+              "pair0": "atom-37-pair0",
+              "pair1": "atom-37-pair1"
+            }
+          },
+          {
+            "id": "atom-38",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-38"
+            }
+          },
+          {
+            "id": "atom-39",
+            "pairs": {}
+          },
+          {
+            "id": "atom-40",
+            "pairs": {}
+          },
+          {
+            "id": "atom-41",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-41"
+            }
+          },
+          {
+            "id": "atom-42",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-42"
+            }
+          },
+          {
+            "id": "atom-43",
+            "pairs": {
+              "pair0": "atom-43-pair0",
+              "pair1": "atom-43-pair1"
+            }
+          },
+          {
+            "id": "atom-44",
+            "pairs": {}
+          },
+          {
+            "id": "atom-45",
+            "pairs": {
+              "pair0": "atom-45-pair0",
+              "pair1": "atom-45-pair1"
+            }
+          },
+          {
+            "id": "atom-46",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-46"
+            }
+          },
+          {
+            "id": "atom-47",
+            "pairs": {}
+          },
+          {
+            "id": "atom-48",
+            "pairs": {}
+          },
+          {
+            "id": "atom-49",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-49"
+            }
+          },
+          {
+            "id": "atom-50",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-50"
+            }
+          },
+          {
+            "id": "atom-51",
+            "pairs": {
+              "pair0": "atom-51-pair0",
+              "pair1": "atom-51-pair1"
+            }
+          },
+          {
+            "id": "atom-52",
+            "pairs": {}
+          },
+          {
+            "id": "atom-53",
+            "pairs": {
+              "pair0": "atom-53-pair0",
+              "pair1": "atom-53-pair1",
+              "pair2": "atom-53-pair2"
+            }
+          },
+          {
+            "id": "atom-54",
+            "pairs": {}
+          },
+          {
+            "id": "atom-55",
+            "pairs": {
+              "pair0": "atom-55-pair0",
+              "pair1": "atom-55-pair1"
+            }
+          },
+          {
+            "id": "atom-56",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-56"
+            }
+          },
+          {
+            "id": "atom-57",
+            "pairs": {
+              "pair0": "atom-57-pair0"
+            }
+          },
+          {
+            "id": "atom-58",
+            "pairs": {}
+          },
+          {
+            "id": "atom-59",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-59"
+            }
+          },
+          {
+            "id": "atom-60",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-60"
+            }
+          },
+          {
+            "id": "atom-61",
+            "pairs": {
+              "pair0": "atom-61-pair0",
+              "pair1": "atom-61-pair1"
+            }
+          },
+          {
+            "id": "atom-62",
+            "pairs": {}
+          },
+          {
+            "id": "atom-63",
+            "pairs": {
+              "pair0": "atom-63-pair0",
+              "pair1": "atom-63-pair1"
+            }
+          },
+          {
+            "id": "atom-64",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-64"
+            }
+          },
+          {
+            "id": "atom-65",
+            "pairs": {}
+          },
+          {
+            "id": "atom-66",
+            "pairs": {}
+          },
+          {
+            "id": "atom-67",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-67"
+            }
+          },
+          {
+            "id": "atom-68",
+            "pairs": {},
+            "slot": {
+              "instanceId": "aldol",
+              "templateId": "aldol",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-68"
+            }
+          }
+        ],
+        "bonds": [
+          "bond-0",
+          "bond-1",
+          "bond-2",
+          "bond-3",
+          "bond-4",
+          "bond-5",
+          "bond-6",
+          "bond-7",
+          "bond-8",
+          "bond-9",
+          "bond-10",
+          "bond-11",
+          "bond-12",
+          "bond-13",
+          "bond-14",
+          "bond-15",
+          "bond-16",
+          "bond-17",
+          "bond-18",
+          "bond-19",
+          "bond-20",
+          "bond-21",
+          "bond-22",
+          "bond-23",
+          "bond-24",
+          "bond-25",
+          "bond-26",
+          "bond-27",
+          "bond-28",
+          "bond-29",
+          "bond-30",
+          "bond-31",
+          "bond-32",
+          "bond-33",
+          "bond-34",
+          "bond-35",
+          "bond-36",
+          "bond-37",
+          "bond-38",
+          "bond-39",
+          "bond-40",
+          "bond-41",
+          "bond-42",
+          "bond-43",
+          "bond-44",
+          "bond-45",
+          "bond-46",
+          "bond-47",
+          "bond-48",
+          "bond-49",
+          "bond-50",
+          "bond-51",
+          "bond-52",
+          "bond-53",
+          "bond-54",
+          "bond-55"
+        ],
+        "captions": [
+          "caption-0",
+          "caption-1",
+          "caption-2",
+          "caption-3",
+          "caption-4",
+          "caption-5",
+          "caption-6",
+          "caption-7",
+          "caption-8",
+          "caption-9"
+        ],
+        "arrows": [
+          {
+            "id": "arrow-0"
+          },
+          {
+            "id": "arrow-1"
+          },
+          {
+            "id": "arrow-2"
+          },
+          {
+            "id": "arrow-3"
+          },
+          {
+            "id": "arrow-4"
+          },
+          {
+            "id": "arrow-5"
+          },
+          {
+            "id": "arrow-6"
+          },
+          {
+            "id": "arrow-7"
+          },
+          {
+            "id": "arrow-8"
+          },
+          {
+            "id": "arrow-9"
+          },
+          {
+            "id": "arrow-10"
+          },
+          {
+            "id": "arrow-11"
+          },
+          {
+            "id": "arrow-12"
+          },
+          {
+            "id": "arrow-13"
+          },
+          {
+            "id": "arrow-14"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "darzens",
+    "name": "Darzens 缩合",
+    "nameEn": "Darzens condensation",
+    "keywords": "Darzens glycidic ester 环氧酯 卤代酯",
+    "description": "α-卤代酯对羰基发生加成，随后关环形成环氧酯。",
+    "sourceNote": "https://www.organic-chemistry.org/namedreactions/darzens-reaction.shtm",
+    "revision": 3,
+    "document": {
+      "format": "ghostpen",
+      "version": 2,
+      "drawing": {
+        "format": "octet",
+        "version": 1,
+        "app": "0.5.0",
+        "structure": {
+          "atoms": [
+            {
+              "label": "C",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 2,
+              "y": 0
+            },
+            {
+              "label": "O",
+              "x": 1.6,
+              "y": 0.93,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "O",
+              "x": 1.5,
+              "y": -0.87,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.5,
+              "y": -0.87
+            },
+            {
+              "label": "Br",
+              "x": 3.42,
+              "y": -0.93
+            },
+            {
+              "label": "C",
+              "x": 2.97,
+              "y": 1.05,
+              "text": "R₁"
+            },
+            {
+              "label": "H",
+              "x": 3.96,
+              "y": 0.47
+            },
+            {
+              "label": "O",
+              "x": 5.3,
+              "y": 1.2,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130,
+                "pair2": 180
+              }
+            },
+            {
+              "label": "C",
+              "x": 4.4,
+              "y": 0.7
+            },
+            {
+              "label": "C",
+              "x": 12,
+              "y": 0,
+              "charge": -1,
+              "pairs": 1,
+              "angles": {
+                "pair0": 50
+              }
+            },
+            {
+              "label": "C",
+              "x": 11,
+              "y": 0
+            },
+            {
+              "label": "O",
+              "x": 10.6,
+              "y": 0.93,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "O",
+              "x": 10.5,
+              "y": -0.87,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 9.5,
+              "y": -0.87
+            },
+            {
+              "label": "Br",
+              "x": 12.42,
+              "y": -0.93
+            },
+            {
+              "label": "C",
+              "x": 11.97,
+              "y": 1.05,
+              "text": "R₁"
+            },
+            {
+              "label": "O",
+              "x": 14.5,
+              "y": 0,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 13.6,
+              "y": -0.5
+            },
+            {
+              "label": "C",
+              "x": 3,
+              "y": -5,
+              "charge": -1,
+              "pairs": 1,
+              "angles": {
+                "pair0": 50
+              }
+            },
+            {
+              "label": "C",
+              "x": 2,
+              "y": -5
+            },
+            {
+              "label": "O",
+              "x": 1.6,
+              "y": -4.07,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "O",
+              "x": 1.5,
+              "y": -5.87,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.5,
+              "y": -5.87
+            },
+            {
+              "label": "Br",
+              "x": 3.42,
+              "y": -5.93
+            },
+            {
+              "label": "C",
+              "x": 2.97,
+              "y": -3.95,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 5.28,
+              "y": -4.6
+            },
+            {
+              "label": "O",
+              "x": 5.28,
+              "y": -3.6,
+              "pairs": 2,
+              "angles": {
+                "pair0": 40,
+                "pair1": 140
+              }
+            },
+            {
+              "label": "C",
+              "x": 6.2,
+              "y": -5.12,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 4.41,
+              "y": -5.15,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 12,
+              "y": -5
+            },
+            {
+              "label": "C",
+              "x": 13,
+              "y": -4.93
+            },
+            {
+              "label": "O",
+              "x": 13.44,
+              "y": -3.98,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 145,
+                "pair1": 65,
+                "pair2": 30
+              }
+            },
+            {
+              "label": "Br",
+              "x": 12.16,
+              "y": -6
+            },
+            {
+              "label": "C",
+              "x": 11,
+              "y": -5
+            },
+            {
+              "label": "O",
+              "x": 10.6,
+              "y": -4.07,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "O",
+              "x": 10.5,
+              "y": -5.87,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 9.5,
+              "y": -5.87
+            },
+            {
+              "label": "C",
+              "x": 11.94,
+              "y": -3.97,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 13.85,
+              "y": -5.48,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 14,
+              "y": -4.67,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 3,
+              "y": -10.25
+            },
+            {
+              "label": "C",
+              "x": 4,
+              "y": -10.18
+            },
+            {
+              "label": "O",
+              "x": 4.44,
+              "y": -9.23,
+              "charge": -1,
+              "pairs": 3,
+              "angles": {
+                "pair0": 145,
+                "pair1": 65,
+                "pair2": 30
+              }
+            },
+            {
+              "label": "Br",
+              "x": 3.16,
+              "y": -11.25
+            },
+            {
+              "label": "C",
+              "x": 2,
+              "y": -10.25
+            },
+            {
+              "label": "O",
+              "x": 1.6,
+              "y": -9.32,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "O",
+              "x": 1.5,
+              "y": -11.12,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 0.5,
+              "y": -11.12
+            },
+            {
+              "label": "C",
+              "x": 2.94,
+              "y": -9.22,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 4.85,
+              "y": -10.73,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 5,
+              "y": -9.92,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 12,
+              "y": -10.25
+            },
+            {
+              "label": "C",
+              "x": 13.05,
+              "y": -10.25
+            },
+            {
+              "label": "O",
+              "x": 12.52,
+              "y": -9.34,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 11,
+              "y": -10.25
+            },
+            {
+              "label": "O",
+              "x": 10.6,
+              "y": -9.32,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "O",
+              "x": 10.5,
+              "y": -11.12,
+              "pairs": 2,
+              "angles": {
+                "pair0": 50,
+                "pair1": 130
+              }
+            },
+            {
+              "label": "C",
+              "x": 9.5,
+              "y": -11.12
+            },
+            {
+              "label": "C",
+              "x": 11.7,
+              "y": -11.25,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 13.75,
+              "y": -11.02,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 14.08,
+              "y": -10.25,
+              "text": "R₃"
+            },
+            {
+              "label": "Br",
+              "x": 15.8,
+              "y": -10.25,
+              "charge": -1,
+              "pairs": 4
+            }
+          ],
+          "bonds": [
+            {
+              "atoms": [
+                0,
+                1
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                1,
+                2
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                1,
+                3
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                3,
+                4
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                0,
+                5
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                0,
+                6
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                0,
+                7
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                8,
+                9
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                11
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                11,
+                12
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                11,
+                13
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                13,
+                14
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                15
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                16
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                17,
+                18
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                19,
+                20
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                20,
+                21
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                20,
+                22
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                22,
+                23
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                19,
+                24
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                19,
+                25
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                26,
+                27
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                26,
+                28
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                26,
+                29
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                31
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                31,
+                32
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                33
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                34
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                34,
+                35
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                34,
+                36
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                36,
+                37
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                30,
+                38
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                31,
+                39
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                31,
+                40
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                41,
+                42
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                42,
+                43
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                41,
+                44
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                41,
+                45
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                45,
+                46
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                45,
+                47
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                47,
+                48
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                41,
+                49
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                42,
+                50
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                42,
+                51
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                52,
+                53
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                52,
+                54
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                53,
+                54
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                52,
+                55
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                55,
+                56
+              ],
+              "type": 2
+            },
+            {
+              "atoms": [
+                55,
+                57
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                57,
+                58
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                52,
+                59
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                53,
+                60
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                53,
+                61
+              ],
+              "type": 1
+            }
+          ]
+        },
+        "arrows": [
+          {
+            "kind": "curved",
+            "x1": 4.8703,
+            "y1": 1.2,
+            "x2": 4.15,
+            "y2": 0.59,
+            "bend": 0.36,
+            "fromOn": {
+              "atom": 8,
+              "pair": "pair2"
+            },
+            "toOn": {
+              "atom": 7
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 3.48,
+            "y1": 0.305,
+            "x2": 3.12,
+            "y2": 0.16,
+            "bend": -0.4,
+            "fromOn": {
+              "bond": [
+                0,
+                7
+              ]
+            },
+            "toOn": {
+              "atom": 0
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 6.3,
+            "y1": 0,
+            "x2": 8.8,
+            "y2": 0
+          },
+          {
+            "kind": "curved",
+            "x1": 3.1741,
+            "y1": -4.7925,
+            "x2": 5.12,
+            "y2": -4.48,
+            "bend": 0.48,
+            "fromOn": {
+              "atom": 19,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 26
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 5.35,
+            "y1": -4.1,
+            "x2": 5.46,
+            "y2": -3.68,
+            "bend": -0.46,
+            "fromOn": {
+              "bond": [
+                26,
+                27
+              ]
+            },
+            "toOn": {
+              "atom": 27
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 6.8,
+            "y1": -5,
+            "x2": 9.3,
+            "y2": -5
+          },
+          {
+            "kind": "curved",
+            "x1": 4.0231,
+            "y1": -8.9381,
+            "x2": 3.14,
+            "y2": -10.13,
+            "bend": 0.53,
+            "fromOn": {
+              "atom": 43,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 41
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 2.99,
+            "y1": -10.75,
+            "x2": 2.94,
+            "y2": -11.23,
+            "bend": -0.48,
+            "fromOn": {
+              "bond": [
+                41,
+                44
+              ]
+            },
+            "toOn": {
+              "atom": 44
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 6.25,
+            "y1": -10.25,
+            "x2": 8.75,
+            "y2": -10.25
+          }
+        ],
+        "captions": [
+          {
+            "text": "1. α-碳脱质子",
+            "x": 0,
+            "y": 2.4,
+            "align": "left"
+          },
+          {
+            "text": "碱",
+            "x": 7.55,
+            "y": 0,
+            "align": "centre",
+            "on": {
+              "arrow": 2,
+              "side": "above"
+            }
+          },
+          {
+            "text": "2. 羰基加成",
+            "x": 0,
+            "y": -2.65,
+            "align": "left"
+          },
+          {
+            "text": "加成",
+            "x": 8.05,
+            "y": -5,
+            "align": "centre",
+            "on": {
+              "arrow": 5,
+              "side": "above"
+            }
+          },
+          {
+            "text": "3. 分子内 SN2 关环",
+            "x": 0,
+            "y": -7.8,
+            "align": "left"
+          },
+          {
+            "text": "关环",
+            "x": 7.5,
+            "y": -10.25,
+            "align": "centre",
+            "on": {
+              "arrow": 8,
+              "side": "above"
+            }
+          },
+          {
+            "text": "− Br⁻",
+            "x": 7.5,
+            "y": -10.25,
+            "align": "centre",
+            "on": {
+              "arrow": 8,
+              "side": "below"
+            }
+          }
+        ]
+      },
+      "editor": {
+        "atoms": [
+          {
+            "id": "atom-0",
+            "pairs": {}
+          },
+          {
+            "id": "atom-1",
+            "pairs": {}
+          },
+          {
+            "id": "atom-2",
+            "pairs": {
+              "pair0": "atom-2-pair0",
+              "pair1": "atom-2-pair1"
+            }
+          },
+          {
+            "id": "atom-3",
+            "pairs": {
+              "pair0": "atom-3-pair0",
+              "pair1": "atom-3-pair1"
+            }
+          },
+          {
+            "id": "atom-4",
+            "pairs": {}
+          },
+          {
+            "id": "atom-5",
+            "pairs": {}
+          },
+          {
+            "id": "atom-6",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-6"
+            }
+          },
+          {
+            "id": "atom-7",
+            "pairs": {}
+          },
+          {
+            "id": "atom-8",
+            "pairs": {
+              "pair0": "atom-8-pair0",
+              "pair1": "atom-8-pair1",
+              "pair2": "atom-8-pair2"
+            }
+          },
+          {
+            "id": "atom-9",
+            "pairs": {}
+          },
+          {
+            "id": "atom-10",
+            "pairs": {
+              "pair0": "atom-10-pair0"
+            }
+          },
+          {
+            "id": "atom-11",
+            "pairs": {}
+          },
+          {
+            "id": "atom-12",
+            "pairs": {
+              "pair0": "atom-12-pair0",
+              "pair1": "atom-12-pair1"
+            }
+          },
+          {
+            "id": "atom-13",
+            "pairs": {
+              "pair0": "atom-13-pair0",
+              "pair1": "atom-13-pair1"
+            }
+          },
+          {
+            "id": "atom-14",
+            "pairs": {}
+          },
+          {
+            "id": "atom-15",
+            "pairs": {}
+          },
+          {
+            "id": "atom-16",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-16"
+            }
+          },
+          {
+            "id": "atom-17",
+            "pairs": {
+              "pair0": "atom-17-pair0",
+              "pair1": "atom-17-pair1"
+            }
+          },
+          {
+            "id": "atom-18",
+            "pairs": {}
+          },
+          {
+            "id": "atom-19",
+            "pairs": {
+              "pair0": "atom-19-pair0"
+            }
+          },
+          {
+            "id": "atom-20",
+            "pairs": {}
+          },
+          {
+            "id": "atom-21",
+            "pairs": {
+              "pair0": "atom-21-pair0",
+              "pair1": "atom-21-pair1"
+            }
+          },
+          {
+            "id": "atom-22",
+            "pairs": {
+              "pair0": "atom-22-pair0",
+              "pair1": "atom-22-pair1"
+            }
+          },
+          {
+            "id": "atom-23",
+            "pairs": {}
+          },
+          {
+            "id": "atom-24",
+            "pairs": {}
+          },
+          {
+            "id": "atom-25",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-25"
+            }
+          },
+          {
+            "id": "atom-26",
+            "pairs": {}
+          },
+          {
+            "id": "atom-27",
+            "pairs": {
+              "pair0": "atom-27-pair0",
+              "pair1": "atom-27-pair1"
+            }
+          },
+          {
+            "id": "atom-28",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-28"
+            }
+          },
+          {
+            "id": "atom-29",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-29"
+            }
+          },
+          {
+            "id": "atom-30",
+            "pairs": {}
+          },
+          {
+            "id": "atom-31",
+            "pairs": {}
+          },
+          {
+            "id": "atom-32",
+            "pairs": {
+              "pair0": "atom-32-pair0",
+              "pair1": "atom-32-pair1",
+              "pair2": "atom-32-pair2"
+            }
+          },
+          {
+            "id": "atom-33",
+            "pairs": {}
+          },
+          {
+            "id": "atom-34",
+            "pairs": {}
+          },
+          {
+            "id": "atom-35",
+            "pairs": {
+              "pair0": "atom-35-pair0",
+              "pair1": "atom-35-pair1"
+            }
+          },
+          {
+            "id": "atom-36",
+            "pairs": {
+              "pair0": "atom-36-pair0",
+              "pair1": "atom-36-pair1"
+            }
+          },
+          {
+            "id": "atom-37",
+            "pairs": {}
+          },
+          {
+            "id": "atom-38",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-38"
+            }
+          },
+          {
+            "id": "atom-39",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-39"
+            }
+          },
+          {
+            "id": "atom-40",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-40"
+            }
+          },
+          {
+            "id": "atom-41",
+            "pairs": {}
+          },
+          {
+            "id": "atom-42",
+            "pairs": {}
+          },
+          {
+            "id": "atom-43",
+            "pairs": {
+              "pair0": "atom-43-pair0",
+              "pair1": "atom-43-pair1",
+              "pair2": "atom-43-pair2"
+            }
+          },
+          {
+            "id": "atom-44",
+            "pairs": {}
+          },
+          {
+            "id": "atom-45",
+            "pairs": {}
+          },
+          {
+            "id": "atom-46",
+            "pairs": {
+              "pair0": "atom-46-pair0",
+              "pair1": "atom-46-pair1"
+            }
+          },
+          {
+            "id": "atom-47",
+            "pairs": {
+              "pair0": "atom-47-pair0",
+              "pair1": "atom-47-pair1"
+            }
+          },
+          {
+            "id": "atom-48",
+            "pairs": {}
+          },
+          {
+            "id": "atom-49",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-49"
+            }
+          },
+          {
+            "id": "atom-50",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-50"
+            }
+          },
+          {
+            "id": "atom-51",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-51"
+            }
+          },
+          {
+            "id": "atom-52",
+            "pairs": {}
+          },
+          {
+            "id": "atom-53",
+            "pairs": {}
+          },
+          {
+            "id": "atom-54",
+            "pairs": {
+              "pair0": "atom-54-pair0",
+              "pair1": "atom-54-pair1"
+            }
+          },
+          {
+            "id": "atom-55",
+            "pairs": {}
+          },
+          {
+            "id": "atom-56",
+            "pairs": {
+              "pair0": "atom-56-pair0",
+              "pair1": "atom-56-pair1"
+            }
+          },
+          {
+            "id": "atom-57",
+            "pairs": {
+              "pair0": "atom-57-pair0",
+              "pair1": "atom-57-pair1"
+            }
+          },
+          {
+            "id": "atom-58",
+            "pairs": {}
+          },
+          {
+            "id": "atom-59",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-59"
+            }
+          },
+          {
+            "id": "atom-60",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-60"
+            }
+          },
+          {
+            "id": "atom-61",
+            "pairs": {},
+            "slot": {
+              "instanceId": "darzens",
+              "templateId": "darzens",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-61"
+            }
+          },
+          {
+            "id": "atom-62",
+            "pairs": {
+              "pair0": "atom-62-pair0",
+              "pair1": "atom-62-pair1",
+              "pair2": "atom-62-pair2",
+              "pair3": "atom-62-pair3"
+            }
+          }
+        ],
+        "bonds": [
+          "bond-0",
+          "bond-1",
+          "bond-2",
+          "bond-3",
+          "bond-4",
+          "bond-5",
+          "bond-6",
+          "bond-7",
+          "bond-8",
+          "bond-9",
+          "bond-10",
+          "bond-11",
+          "bond-12",
+          "bond-13",
+          "bond-14",
+          "bond-15",
+          "bond-16",
+          "bond-17",
+          "bond-18",
+          "bond-19",
+          "bond-20",
+          "bond-21",
+          "bond-22",
+          "bond-23",
+          "bond-24",
+          "bond-25",
+          "bond-26",
+          "bond-27",
+          "bond-28",
+          "bond-29",
+          "bond-30",
+          "bond-31",
+          "bond-32",
+          "bond-33",
+          "bond-34",
+          "bond-35",
+          "bond-36",
+          "bond-37",
+          "bond-38",
+          "bond-39",
+          "bond-40",
+          "bond-41",
+          "bond-42",
+          "bond-43",
+          "bond-44",
+          "bond-45",
+          "bond-46",
+          "bond-47",
+          "bond-48",
+          "bond-49",
+          "bond-50",
+          "bond-51",
+          "bond-52",
+          "bond-53"
+        ],
+        "captions": [
+          "caption-0",
+          "caption-1",
+          "caption-2",
+          "caption-3",
+          "caption-4",
+          "caption-5",
+          "caption-6"
+        ],
+        "arrows": [
+          {
+            "id": "arrow-0"
+          },
+          {
+            "id": "arrow-1"
+          },
+          {
+            "id": "arrow-2"
+          },
+          {
+            "id": "arrow-3"
+          },
+          {
+            "id": "arrow-4"
+          },
+          {
+            "id": "arrow-5"
+          },
+          {
+            "id": "arrow-6"
+          },
+          {
+            "id": "arrow-7"
+          },
+          {
+            "id": "arrow-8"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sn1",
+    "name": "SN1 亲核取代",
+    "nameEn": "SN1 substitution",
+    "keywords": "SN1 SN₁ carbocation 碳正离子 两面",
+    "description": "底物先电离，阴离子亲核试剂可从平面碳正离子的任一面进攻。",
+    "sourceNote": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction",
+    "revision": 3,
+    "document": {
+      "format": "ghostpen",
+      "version": 2,
+      "drawing": {
+        "format": "octet",
+        "version": 1,
+        "app": "0.5.0",
+        "structure": {
+          "atoms": [
+            {
+              "label": "C",
+              "x": 2.1,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 2.1,
+              "y": 1.02,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 1.26,
+              "y": -0.64,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 2.94,
+              "y": -0.64,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 3.3,
+              "y": 0.35,
+              "text": "LG",
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 10,
+              "y": 0,
+              "charge": 1
+            },
+            {
+              "label": "C",
+              "x": 10,
+              "y": 1.02,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 9.16,
+              "y": -0.64,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 10.84,
+              "y": -0.64,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 13,
+              "y": 0,
+              "charge": -1,
+              "text": "LG",
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 3.6,
+              "y": -4.4,
+              "charge": 1
+            },
+            {
+              "label": "C",
+              "x": 3.6,
+              "y": -3.38,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 2.76,
+              "y": -5.04,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 4.44,
+              "y": -5.04,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 1.1,
+              "y": -4.1,
+              "charge": -1,
+              "text": "Nu",
+              "pairs": 1,
+              "angles": {
+                "pair0": -15
+              },
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 12.1,
+              "y": -4.4
+            },
+            {
+              "label": "C",
+              "x": 12.1,
+              "y": -3.38,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 11.26,
+              "y": -5.04,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 12.94,
+              "y": -5.04,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 13.3,
+              "y": -4.05,
+              "text": "Nu",
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 3.6,
+              "y": -8,
+              "charge": 1
+            },
+            {
+              "label": "C",
+              "x": 3.6,
+              "y": -6.98,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 2.76,
+              "y": -8.64,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 4.44,
+              "y": -8.64,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 5.92,
+              "y": -7.7,
+              "charge": -1,
+              "text": "Nu",
+              "pairs": 1,
+              "angles": {
+                "pair0": 185
+              },
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 12.1,
+              "y": -8
+            },
+            {
+              "label": "C",
+              "x": 12.1,
+              "y": -6.98,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 11.26,
+              "y": -8.64,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 12.94,
+              "y": -8.64,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 13.3,
+              "y": -7.65,
+              "text": "Nu",
+              "chemical": false
+            }
+          ],
+          "bonds": [
+            {
+              "atoms": [
+                0,
+                1
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                0,
+                2
+              ],
+              "type": 1,
+              "stereo": 1
+            },
+            {
+              "atoms": [
+                0,
+                3
+              ],
+              "type": 1,
+              "stereo": 6
+            },
+            {
+              "atoms": [
+                0,
+                4
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                5,
+                6
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                5,
+                7
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                5,
+                8
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                11
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                12
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                10,
+                13
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                15,
+                16
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                15,
+                17
+              ],
+              "type": 1,
+              "stereo": 1
+            },
+            {
+              "atoms": [
+                15,
+                18
+              ],
+              "type": 1,
+              "stereo": 6
+            },
+            {
+              "atoms": [
+                15,
+                19
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                20,
+                21
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                20,
+                22
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                20,
+                23
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                25,
+                26
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                25,
+                27
+              ],
+              "type": 1,
+              "stereo": 6
+            },
+            {
+              "atoms": [
+                25,
+                28
+              ],
+              "type": 1,
+              "stereo": 1
+            },
+            {
+              "atoms": [
+                25,
+                29
+              ],
+              "type": 1
+            }
+          ]
+        },
+        "arrows": [
+          {
+            "kind": "curved",
+            "x1": 2.7,
+            "y1": 0.095,
+            "x2": 3.09,
+            "y2": 0.47,
+            "bend": -0.55,
+            "fromOn": {
+              "bond": [
+                0,
+                4
+              ]
+            },
+            "toOn": {
+              "atom": 4
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 5.25,
+            "y1": 0,
+            "x2": 7.75,
+            "y2": 0
+          },
+          {
+            "kind": "curved",
+            "x1": 2.1043,
+            "y1": -4.3691,
+            "x2": 3.44,
+            "y2": -4.22,
+            "bend": 0.46,
+            "fromOn": {
+              "atom": 14,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 10
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 7.65,
+            "y1": -4.4,
+            "x2": 10.15,
+            "y2": -4.4
+          },
+          {
+            "kind": "curved",
+            "x1": 5.4982,
+            "y1": -7.7369,
+            "x2": 3.76,
+            "y2": -7.82,
+            "bend": -0.46,
+            "fromOn": {
+              "atom": 24,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 20
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 7.65,
+            "y1": -8,
+            "x2": 10.15,
+            "y2": -8
+          }
+        ],
+        "captions": [
+          {
+            "text": "1. 电离生成平面碳正离子",
+            "x": 0,
+            "y": 2.2,
+            "align": "left"
+          },
+          {
+            "text": "电离",
+            "x": 6.5,
+            "y": 0,
+            "align": "centre",
+            "on": {
+              "arrow": 1,
+              "side": "above"
+            }
+          },
+          {
+            "text": "2. 亲核试剂可从两面进攻",
+            "x": 0,
+            "y": -2.05,
+            "align": "left"
+          },
+          {
+            "text": "一面",
+            "x": 8.9,
+            "y": -4.4,
+            "align": "centre",
+            "on": {
+              "arrow": 3,
+              "side": "above"
+            }
+          },
+          {
+            "text": "另一面",
+            "x": 8.9,
+            "y": -8,
+            "align": "centre",
+            "on": {
+              "arrow": 5,
+              "side": "above"
+            }
+          },
+          {
+            "text": "R₃ 可为 H。两面进攻的选择性可能不同。",
+            "x": 0,
+            "y": -10.3,
+            "align": "left"
+          },
+          {
+            "text": "两面等价且产物互为对映体时，",
+            "x": 0,
+            "y": -11.05,
+            "align": "left"
+          },
+          {
+            "text": "理想产物比为 1∶1。",
+            "x": 0,
+            "y": -11.8,
+            "align": "left"
+          }
+        ]
+      },
+      "editor": {
+        "atoms": [
+          {
+            "id": "atom-0",
+            "pairs": {}
+          },
+          {
+            "id": "atom-1",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-1"
+            }
+          },
+          {
+            "id": "atom-2",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-2"
+            }
+          },
+          {
+            "id": "atom-3",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-3"
+            }
+          },
+          {
+            "id": "atom-4",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "LG",
+              "occurrenceId": "site-4"
+            }
+          },
+          {
+            "id": "atom-5",
+            "pairs": {}
+          },
+          {
+            "id": "atom-6",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-6"
+            }
+          },
+          {
+            "id": "atom-7",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-7"
+            }
+          },
+          {
+            "id": "atom-8",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-8"
+            }
+          },
+          {
+            "id": "atom-9",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "LG",
+              "occurrenceId": "site-9"
+            }
+          },
+          {
+            "id": "atom-10",
+            "pairs": {}
+          },
+          {
+            "id": "atom-11",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-11"
+            }
+          },
+          {
+            "id": "atom-12",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-12"
+            }
+          },
+          {
+            "id": "atom-13",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-13"
+            }
+          },
+          {
+            "id": "atom-14",
+            "pairs": {
+              "pair0": "atom-14-pair0"
+            },
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "Nu",
+              "occurrenceId": "site-14"
+            }
+          },
+          {
+            "id": "atom-15",
+            "pairs": {}
+          },
+          {
+            "id": "atom-16",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-16"
+            }
+          },
+          {
+            "id": "atom-17",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-17"
+            }
+          },
+          {
+            "id": "atom-18",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-18"
+            }
+          },
+          {
+            "id": "atom-19",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "Nu",
+              "occurrenceId": "site-19"
+            }
+          },
+          {
+            "id": "atom-20",
+            "pairs": {}
+          },
+          {
+            "id": "atom-21",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-21"
+            }
+          },
+          {
+            "id": "atom-22",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-22"
+            }
+          },
+          {
+            "id": "atom-23",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-23"
+            }
+          },
+          {
+            "id": "atom-24",
+            "pairs": {
+              "pair0": "atom-24-pair0"
+            },
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "Nu",
+              "occurrenceId": "site-24"
+            }
+          },
+          {
+            "id": "atom-25",
+            "pairs": {}
+          },
+          {
+            "id": "atom-26",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R1",
+              "occurrenceId": "site-26"
+            }
+          },
+          {
+            "id": "atom-27",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R2",
+              "occurrenceId": "site-27"
+            }
+          },
+          {
+            "id": "atom-28",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "R3",
+              "occurrenceId": "site-28"
+            }
+          },
+          {
+            "id": "atom-29",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn1",
+              "templateId": "sn1",
+              "revision": 3,
+              "slotId": "Nu",
+              "occurrenceId": "site-29"
+            }
+          }
+        ],
+        "bonds": [
+          "bond-0",
+          "bond-1",
+          "bond-2",
+          "bond-3",
+          "bond-4",
+          "bond-5",
+          "bond-6",
+          "bond-7",
+          "bond-8",
+          "bond-9",
+          "bond-10",
+          "bond-11",
+          "bond-12",
+          "bond-13",
+          "bond-14",
+          "bond-15",
+          "bond-16",
+          "bond-17",
+          "bond-18",
+          "bond-19",
+          "bond-20"
+        ],
+        "captions": [
+          "caption-0",
+          "caption-1",
+          "caption-2",
+          "caption-3",
+          "caption-4",
+          "caption-5",
+          "caption-6",
+          "caption-7"
+        ],
+        "arrows": [
+          {
+            "id": "arrow-0"
+          },
+          {
+            "id": "arrow-1"
+          },
+          {
+            "id": "arrow-2"
+          },
+          {
+            "id": "arrow-3"
+          },
+          {
+            "id": "arrow-4"
+          },
+          {
+            "id": "arrow-5"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sn2",
+    "name": "SN2 亲核取代",
+    "nameEn": "SN2 substitution",
+    "keywords": "SN2 SN₂ inversion 构型反转 背面进攻",
+    "description": "阴离子亲核试剂从背面进攻，离去基团同步离去，反应中心构型反转。",
+    "sourceNote": "https://openstax.org/books/organic-chemistry/pages/11-2-the-sn2-reaction",
+    "revision": 4,
+    "document": {
+      "format": "ghostpen",
+      "version": 2,
+      "drawing": {
+        "format": "octet",
+        "version": 1,
+        "app": "0.5.0",
+        "structure": {
+          "atoms": [
+            {
+              "label": "C",
+              "x": 3.35,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 3.35,
+              "y": 1.02,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 2.51,
+              "y": -0.64,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 4.19,
+              "y": -0.64,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 4.55,
+              "y": 0.35,
+              "text": "LG",
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 0.25,
+              "y": -0.54,
+              "charge": -1,
+              "text": "Nu",
+              "pairs": 1,
+              "angles": {
+                "pair0": 15
+              },
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 13.7,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 13.7,
+              "y": 1.02,
+              "text": "R₁"
+            },
+            {
+              "label": "C",
+              "x": 12.86,
+              "y": -0.64,
+              "text": "R₂"
+            },
+            {
+              "label": "C",
+              "x": 14.54,
+              "y": -0.64,
+              "text": "R₃"
+            },
+            {
+              "label": "C",
+              "x": 14.9,
+              "y": 0.35,
+              "text": "Nu",
+              "chemical": false
+            },
+            {
+              "label": "C",
+              "x": 17.55,
+              "y": 0,
+              "charge": -1,
+              "text": "LG",
+              "chemical": false
+            }
+          ],
+          "bonds": [
+            {
+              "atoms": [
+                0,
+                1
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                0,
+                2
+              ],
+              "type": 1,
+              "stereo": 1
+            },
+            {
+              "atoms": [
+                0,
+                3
+              ],
+              "type": 1,
+              "stereo": 6
+            },
+            {
+              "atoms": [
+                0,
+                4
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                6,
+                7
+              ],
+              "type": 1
+            },
+            {
+              "atoms": [
+                6,
+                8
+              ],
+              "type": 1,
+              "stereo": 6
+            },
+            {
+              "atoms": [
+                6,
+                9
+              ],
+              "type": 1,
+              "stereo": 1
+            },
+            {
+              "atoms": [
+                6,
+                10
+              ],
+              "type": 1
+            }
+          ]
+        },
+        "arrows": [
+          {
+            "kind": "curved",
+            "x1": 3.95,
+            "y1": 0.255,
+            "x2": 4.43,
+            "y2": 0.72,
+            "bend": 0.38,
+            "fromOn": {
+              "bond": [
+                0,
+                4
+              ]
+            },
+            "toOn": {
+              "atom": 4
+            }
+          },
+          {
+            "kind": "curved",
+            "x1": 1.3559,
+            "y1": -0.2437,
+            "x2": 3.15,
+            "y2": 0.09,
+            "bend": 0.38,
+            "fromOn": {
+              "atom": 5,
+              "pair": "pair0"
+            },
+            "toOn": {
+              "atom": 0
+            }
+          },
+          {
+            "kind": "reaction",
+            "x1": 5.95,
+            "y1": 0,
+            "x2": 11.55,
+            "y2": 0
+          }
+        ],
+        "captions": [
+          {
+            "text": "协同取代，背面进攻并发生构型反转",
+            "x": 0,
+            "y": 2.2,
+            "align": "left"
+          },
+          {
+            "text": "背面进攻",
+            "x": 8.75,
+            "y": 0,
+            "align": "centre",
+            "on": {
+              "arrow": 2,
+              "side": "above"
+            }
+          },
+          {
+            "text": "一步完成",
+            "x": 8.75,
+            "y": 0,
+            "align": "centre",
+            "on": {
+              "arrow": 2,
+              "side": "below"
+            }
+          },
+          {
+            "text": "反应中心的实楔键和虚楔键交换位置。",
+            "x": 0,
+            "y": -2,
+            "align": "left"
+          }
+        ]
+      },
+      "editor": {
+        "atoms": [
+          {
+            "id": "atom-0",
+            "pairs": {}
+          },
+          {
+            "id": "atom-1",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "R1",
+              "occurrenceId": "site-1"
+            }
+          },
+          {
+            "id": "atom-2",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "R2",
+              "occurrenceId": "site-2"
+            }
+          },
+          {
+            "id": "atom-3",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "R3",
+              "occurrenceId": "site-3"
+            }
+          },
+          {
+            "id": "atom-4",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "LG",
+              "occurrenceId": "site-4"
+            }
+          },
+          {
+            "id": "atom-5",
+            "pairs": {
+              "pair0": "atom-5-pair0"
+            },
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "Nu",
+              "occurrenceId": "site-5"
+            }
+          },
+          {
+            "id": "atom-6",
+            "pairs": {}
+          },
+          {
+            "id": "atom-7",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "R1",
+              "occurrenceId": "site-7"
+            }
+          },
+          {
+            "id": "atom-8",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "R2",
+              "occurrenceId": "site-8"
+            }
+          },
+          {
+            "id": "atom-9",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "R3",
+              "occurrenceId": "site-9"
+            }
+          },
+          {
+            "id": "atom-10",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "Nu",
+              "occurrenceId": "site-10"
+            }
+          },
+          {
+            "id": "atom-11",
+            "pairs": {},
+            "slot": {
+              "instanceId": "sn2",
+              "templateId": "sn2",
+              "revision": 4,
+              "slotId": "LG",
+              "occurrenceId": "site-11"
+            }
+          }
+        ],
+        "bonds": [
+          "bond-0",
+          "bond-1",
+          "bond-2",
+          "bond-3",
+          "bond-4",
+          "bond-5",
+          "bond-6",
+          "bond-7"
+        ],
+        "captions": [
+          "caption-0",
+          "caption-1",
+          "caption-2",
+          "caption-3"
+        ],
+        "arrows": [
+          {
+            "id": "arrow-0"
+          },
+          {
+            "id": "arrow-1"
+          },
+          {
+            "id": "arrow-2"
+          }
+        ]
+      }
+    }
+  }
+]
